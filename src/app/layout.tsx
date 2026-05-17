@@ -3,6 +3,7 @@ import "./globals.css";
 import PageLoader from "../components/ui/PageLoader";
 import Providers from "../components/providers/Providers";
 import { Roboto } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const googleSans = Roboto({
   subsets: ["latin"],
@@ -61,6 +62,7 @@ export default function RootLayout({
             `,
           }}
         />
+        <GoogleTagManager gtmId="GTM-TB6W278Z" />
       </head>
       <body className={`${googleSans.variable} antialiased`}>
         <Providers>
