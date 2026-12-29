@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0718"/>
+      <stop offset="55%" stop-color="#140a2b"/>
+      <stop offset="100%" stop-color="#05030c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="15%" r="70%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="10%" cy="95%" r="60%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <rect width="1600" height="900" fill="url(#glow2)"/>
+  
+    <g transform="translate(820, 110)">
+      <rect width="640" height="480" rx="28" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+      <rect x="24" y="24" width="592" height="432" rx="18" fill="#0d0820"/>
+      <circle cx="420" cy="170" r="74" fill="#7c3aed" fill-opacity="0.5"/>
+      <path d="M24 456 L200 280 L330 380 L430 300 L616 456 Z" fill="#7c3aed" fill-opacity="0.28"/>
+      <path d="M24 456 L140 360 L260 420 L380 350 L616 456 Z" fill="#7c3aed" fill-opacity="0.2"/>
+      <path d="M40 40 H96 M40 40 V96 M600 40 H544 M600 40 V96 M40 440 H96 M40 440 V384 M600 440 H544 M600 440 V384" stroke="#7c3aed" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(64, 250)">
+      <rect width="330" height="120" rx="20" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.1)"/>
+      <text x="28" y="46" fill="rgba(196,181,253,0.55)" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.5">FOCUS 85MM</text>
+      <rect x="28" y="64" width="140" height="10" rx="5" fill="#7c3aed" fill-opacity="0.7"/>
+      <rect x="28" y="86" width="250" height="8" rx="4" fill="rgba(255,255,255,0.14)"/>
+    </g>
+  
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <rect x="64" y="56" rx="14" width="174" height="36" fill="#7c3aed" fill-opacity="0.16" stroke="#7c3aed" stroke-opacity="0.45"/>
+    <text x="86" y="80" fill="#7c3aed" font-size="14" font-weight="700" letter-spacing="2.5">PHOTO EDITING</text>
+    <text x="64" y="804" fill="#f3f2ff" font-size="52" font-weight="800" letter-spacing="-1.5">Color Grade</text>
+    <text x="64" y="846" fill="rgba(196,181,253,0.65)" font-size="20">Warm cinematic grade & retouch</text>
+  </g>
+</svg>

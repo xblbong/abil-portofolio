@@ -1,14 +1,31 @@
-export type ProjectType = "web" | "design" | "video";
+export type ProjectType = "web" | "design" | "photography" | "video";
+
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  aspect?: "landscape" | "square" | "portrait";
+  layout?: "full" | "wide" | "half";
+}
 
 export interface Project {
   id: string;
+  slug: string;
   title: string;
-  description: string;
-  image_url: string;
-  link_demo?: string;
-  link_github?: string;
-  tech_stack: string[];
-  type: ProjectType;
+  category: ProjectType;
+  role: string;
+  clientOrOrg: string;
+  year: string;
+  summary: string;
+  overview: string;
+  techStack: string[];
+  challenges: string[];
+  solution: string;
+  deliverables: string[];
+  outcomes: string[];
+  galleryImages: GalleryImage[];
+  repoUrl?: string;
+  liveUrl?: string;
+  liveStatus?: "live" | "archived";
   featured?: boolean;
 }
 

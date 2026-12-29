@@ -95,7 +95,7 @@ const roleTools: Record<RoleId, { title: string; color: string; Icon: RoleIcon; 
         items: skillCategories[0].items,
     },
     design: {
-        title: "Graphic Design",
+        title: "UI/UX & Graphic Design",
         color: skillCategories[1].color,
         Icon: IconPalette,
         items: skillCategories[1].items,
@@ -147,23 +147,23 @@ function SkillIcon({
             viewport={{ once: true }}
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
-            className="relative group flex flex-col items-center gap-2 cursor-pointer"
+            className="relative group flex flex-col items-center gap-2 cursor-pointer min-w-0 w-full max-w-[76px] mx-auto"
         >
             {/* Card */}
             <motion.div
-                whileHover={{ scale: 1.15, y: -6 }}
+                whileHover={{ scale: 1.12, y: -6 }}
                 whileTap={{ scale: 0.95 }}
-                className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl flex items-center justify-center transition-all duration-300"
+                className="glass-control relative w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-2xl flex items-center justify-center shrink-0"
                 style={{
                     background: hovered
-                        ? `linear-gradient(145deg, ${item.color}22, ${item.color}0a)`
-                        : isDark ? "rgba(255,255,255,0.03)" : "rgba(255,255,255,0.65)",
-                    border: hovered
-                        ? `1px solid ${item.color}60`
-                        : isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(139,92,246,0.15)",
+                        ? `linear-gradient(145deg, ${item.color}26, ${item.color}0d)`
+                        : isDark
+                            ? "linear-gradient(155deg, rgba(18,12,34,0.55), rgba(255,255,255,0.08))"
+                            : "linear-gradient(155deg, rgba(255,255,255,0.5), rgba(237,224,255,0.28))",
+                    borderColor: hovered ? `${item.color}60` : undefined,
                     boxShadow: hovered
                         ? `0 0 20px ${item.color}25, 0 8px 25px ${isDark ? "rgba(0,0,0,0.3)" : "rgba(139,92,246,0.12)"}`
-                        : "none",
+                        : undefined,
                 }}
             >
                 <div
@@ -174,19 +174,19 @@ function SkillIcon({
                     <img
                         src={item.icon}
                         alt={item.name}
-                        className="w-8 h-8 sm:w-9 sm:h-9 relative z-10 transition-transform duration-300 group-hover:drop-shadow-[0_0_8px_rgba(176,111,236,0.6)]"
+                        className="w-7 h-7 sm:w-9 sm:h-9 relative z-10 transition-transform duration-300 group-hover:drop-shadow-[0_0_8px_rgba(176,111,236,0.6)]"
                         loading="lazy"
                         decoding="async"
                     />
                 ) : (
-                    <FallbackIcon size={26} color={hovered ? item.color : isDark ? "rgba(255,255,255,0.55)" : "rgba(80,40,160,0.6)"} />
+                    <FallbackIcon size={24} color={hovered ? item.color : isDark ? "rgba(255,255,255,0.6)" : "rgba(80,40,160,0.65)"} />
                 )}
             </motion.div>
 
             {/* Label */}
             <span
-                className="text-[10px] sm:text-xs font-medium tracking-wide transition-colors duration-300 text-center leading-tight"
-                style={{ color: hovered ? item.color : isDark ? "rgba(255,255,255,0.5)" : "rgba(80,40,160,0.6)" }}
+                className="w-full text-[10px] sm:text-xs font-medium tracking-wide transition-colors duration-300 text-center leading-tight break-words"
+                style={{ color: hovered ? item.color : isDark ? "rgba(226,217,255,0.68)" : "rgba(80,40,160,0.7)" }}
             >
                 {item.name}
             </span>
@@ -206,14 +206,13 @@ export default function SkillsSection() {
     return (
         <section
             id="skills"
-            className="pt-32 py-20 overflow-hidden px-6 md:px-16 lg:px-20"
-            style={{ background: isDark ? "#050505" : "transparent" }}
+            className="scroll-mt-24 py-24 lg:py-28 relative w-full overflow-clip"
         >
-            <div className="container mx-auto px-2 sm:px-6">
-                <div className="grid lg:grid-cols-12 gap-12 xl:gap-16 items-start">
+            <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
+                <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 xl:gap-14 items-start">
 
                     {/* LEFT COLUMN: Title + Dynamic Skill Icons */}
-                    <div className="lg:col-span-7 space-y-8">
+                    <div className="lg:col-span-7 min-w-0 space-y-8">
                         {/* Section Header */}
                         <motion.div
                             initial={{ opacity: 0, x: 50 }}
@@ -221,7 +220,7 @@ export default function SkillsSection() {
                             transition={{ duration: 0.8 }}
                         >
                             <h2
-                                className="text-4xl mt-12 md:text-6xl font-black italic capitalize leading-none mb-6"
+                                className="text-4xl md:text-6xl font-black italic capitalize leading-[1.05] mb-6"
                                 style={{ color: "var(--text-1)" }}
                             >
                                 Technical <br />
@@ -247,13 +246,11 @@ export default function SkillsSection() {
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: -12 }}
                                     transition={{ duration: 0.3, ease: "easeOut" }}
-                                    className="relative rounded-3xl backdrop-blur-sm p-6 sm:p-8"
+                                    className="glass-surface relative rounded-3xl p-5 sm:p-8 min-w-0"
                                     style={{
-                                        background: isDark ? "rgba(255,255,255,0.015)" : "rgba(255,255,255,0.6)",
-                                        border: isDark ? "1px solid rgba(255,255,255,0.06)" : "1px solid rgba(139,92,246,0.15)",
-                                        boxShadow: isDark
-                                            ? `inset 0 1px 0 rgba(255,255,255,0.04), 0 0 40px ${active.color}08`
-                                            : `0 4px 24px rgba(139,92,246,0.08), 0 0 40px ${active.color}06`,
+                                        background: isDark
+                                            ? `linear-gradient(160deg, rgba(18,12,34,0.52) 0%, ${active.color}24 45%, rgba(255,255,255,0.06) 100%)`
+                                            : `linear-gradient(160deg, rgba(255,255,255,0.42) 0%, ${active.color}26 45%, rgba(220,200,255,0.24) 100%)`,
                                     }}
                                 >
                                     {/* Subtle top accent line */}
@@ -265,7 +262,7 @@ export default function SkillsSection() {
                                     />
 
                                     {/* Category badge */}
-                                    <div className="flex items-center gap-2.5 mb-6">
+                                    <div className="flex flex-wrap items-center gap-2.5 mb-6 min-w-0">
                                         <div
                                             className="flex items-center justify-center w-7 h-7 rounded-lg"
                                             style={{
@@ -276,7 +273,7 @@ export default function SkillsSection() {
                                             <active.Icon size={14} color={active.color} />
                                         </div>
                                         <h4
-                                            className="text-xs font-bold uppercase tracking-[0.25em]"
+                                            className="text-xs font-bold uppercase tracking-[0.2em] min-w-0 break-words"
                                             style={{ color: active.color }}
                                         >
                                             {active.title}
@@ -287,7 +284,7 @@ export default function SkillsSection() {
                                     </div>
 
                                     {/* Icons */}
-                                    <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-4 sm:gap-5">
+                                    <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 gap-3 sm:gap-5 w-full min-w-0">
                                         {active.items.map((item, idx) => (
                                             <SkillIcon
                                                 key={item.name}
@@ -304,11 +301,10 @@ export default function SkillsSection() {
                     </div>
 
                     {/* RIGHT COLUMN: 3D Profile Card with role switcher */}
-                    <div className="lg:col-span-5 flex justify-center lg:sticky lg:top-32">
+                    <div className="lg:col-span-5 min-w-0 flex justify-center lg:sticky lg:top-28">
                         <ProfileCard3D
-                            imageUrl="/image/me.JPG"
+                            imageUrl="/image/sabilah-mudrikah.jpeg"
                             name="Sabilah Mudrikah"
-                            tagline="Frontend Developer · 3D Web Experiences"
                         />
                     </div>
                 </div>

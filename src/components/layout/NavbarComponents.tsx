@@ -1,20 +1,19 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
+import type { MouseEvent as ReactMouseEvent } from "react";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Menu, X, Award, Code2, Briefcase, User, FolderOpen, Mail } from "lucide-react";
+import { Sun, Moon, Menu, X, Code2, User, FolderOpen, Mail } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 // Anchor sections to observe (only on landing page "/")
-const ANCHOR_SECTIONS = ["about", "skills", "contact"];
+const ANCHOR_SECTIONS = ["about", "skills", "projects", "contact"];
 
 const navLinks = [
   { name: "About", href: "/#about", sectionId: "about", icon: <User size={16} /> },
   { name: "Skills", href: "/#skills", sectionId: "skills", icon: <Code2 size={16} /> },
-  { name: "Projects", href: "/projects", sectionId: null, icon: <FolderOpen size={16} /> },
-  { name: "Experience", href: "/experience", sectionId: null, icon: <Briefcase size={16} /> },
-  { name: "Certificates", href: "/certificates", sectionId: null, icon: <Award size={16} /> },
+  { name: "Projects", href: "/#projects", sectionId: "projects", icon: <FolderOpen size={16} /> },
   { name: "Contact", href: "/#contact", sectionId: "contact", icon: <Mail size={16} /> },
 ];
 
@@ -25,62 +24,82 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const pathname = usePathname();
-  const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
     setMounted(true);
 
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const updateActiveSection = () => {
+      setScrolled(window.scrollY > 20);
+      if (pathname !== "/") return;
 
-    if (pathname !== "/") return () => window.removeEventListener("scroll", onScroll);
+      // At the very bottom, always highlight the last anchored section (Contact)
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveSection(ANCHOR_SECTIONS[ANCHOR_SECTIONS.length - 1]);
+        return;
+      }
 
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
-    );
+      const offset = Math.min(160, window.innerHeight * 0.3);
+      let current: string | null = null;
+      for (const id of ANCHOR_SECTIONS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset && rect.bottom > offset + 40) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
 
-    ANCHOR_SECTIONS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observerRef.current?.observe(el);
-    });
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    window.addEventListener("hashchange", updateActiveSection);
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      observerRef.current?.disconnect();
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("hashchange", updateActiveSection);
     };
   }, [pathname]);
 
   if (!mounted) return null;
 
   const isActive = (link: (typeof navLinks)[0]) => {
-    if (link.sectionId) return pathname === "/" && activeSection === link.sectionId;
-    return pathname === link.href;
+    if (link.sectionId) {
+      if (pathname === "/") return activeSection === link.sectionId;
+      if (link.sectionId === "projects") return pathname.startsWith("/projects");
+      return false;
+    }
+    return pathname === link.href || pathname.startsWith(`${link.href}/`);
   };
 
   const isDark = theme === "dark";
 
+  const handleNavClick = (
+    e: ReactMouseEvent<HTMLAnchorElement>,
+    link: (typeof navLinks)[0]
+  ) => {
+    if (link.sectionId && pathname === "/") {
+      const el = document.getElementById(link.sectionId);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.history.replaceState(null, "", `#${link.sectionId}`);
+        setActiveSection(link.sectionId);
+      }
+    }
+    setIsOpen(false);
+  };
+
   return (
     <header className="select-none fixed top-0 left-0 right-0 z-50 flex justify-center p-3 sm:p-4 transition-all duration-300">
       <nav
-        className="w-full max-w-6xl px-4 sm:px-6 py-2.5 sm:py-3 flex justify-between items-center rounded-2xl transition-all duration-500"
-        style={{
-          background: scrolled
-            ? "var(--bg-nav-scrolled)"
-            : "var(--bg-nav)",
-          border: "1px solid var(--border)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          boxShadow: scrolled
-            ? isDark
-              ? "0 4px 30px rgba(0,0,0,0.45), 0 0 0 1px rgba(139,92,246,0.08)"
-              : "0 4px 30px rgba(139,92,246,0.12), 0 0 0 1px rgba(139,92,246,0.1)"
-            : "none",
-        }}
+        className={`navbar-bg w-full max-w-6xl px-4 sm:px-6 py-2.5 sm:py-3 flex justify-between items-center rounded-full transition-all duration-500 ${
+          scrolled ? "scrolled" : ""
+        }`}
       >
         {/* Logo */}
         <Link
@@ -113,35 +132,41 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className="relative px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200"
+                onClick={(e) => handleNavClick(e, link)}
+                className="group relative px-3.5 py-2 text-sm font-medium transition-colors duration-200"
                 style={{
                   color: active
-                    ? isDark ? "#c4b5fd" : "#7c3aed"
-                    : isDark ? "rgba(196,181,253,0.5)" : "rgba(100,50,180,0.55)",
-                  background: active
-                    ? isDark ? "rgba(139,92,246,0.12)" : "rgba(139,92,246,0.1)"
-                    : "transparent",
+                    ? isDark ? "#f3f2ff" : "#4c1d95"
+                    : isDark ? "rgba(196,181,253,0.62)" : "rgba(100,50,180,0.68)",
                 }}
                 onMouseEnter={(e) => {
                   if (!active) {
-                    e.currentTarget.style.color = isDark ? "rgba(196,181,253,0.85)" : "rgba(100,50,180,0.9)";
-                    e.currentTarget.style.background = isDark ? "rgba(139,92,246,0.07)" : "rgba(139,92,246,0.07)";
+                    e.currentTarget.style.color = isDark ? "rgba(233,213,255,0.95)" : "rgba(76,29,149,0.95)";
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!active) {
-                    e.currentTarget.style.color = isDark ? "rgba(196,181,253,0.5)" : "rgba(100,50,180,0.55)";
-                    e.currentTarget.style.background = "transparent";
+                    e.currentTarget.style.color = isDark ? "rgba(196,181,253,0.62)" : "rgba(100,50,180,0.68)";
                   }
                 }}
               >
                 {link.name}
-                {active && (
-                  <motion.div
-                    layoutId="navActiveDot"
-                    className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
-                    style={{ background: isDark ? "#a78bfa" : "#7c3aed" }}
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                {active ? (
+                  <motion.span
+                    layoutId="navActiveUnderline"
+                    className="absolute left-2 right-2 bottom-0 h-[2px] rounded-full"
+                    style={{
+                      background: isDark
+                        ? "linear-gradient(90deg, transparent, #c4b5fd 20%, #b06fec 80%, transparent)"
+                        : "linear-gradient(90deg, transparent, #7c3aed 20%, #8b5cf6 80%, transparent)",
+                      boxShadow: isDark ? "0 0 10px rgba(176,111,236,0.45)" : "0 0 8px rgba(124,58,237,0.25)",
+                    }}
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  />
+                ) : (
+                  <span
+                    className="pointer-events-none absolute left-2 right-2 bottom-0 h-[2px] rounded-full opacity-0 group-hover:opacity-40 transition-opacity duration-200"
+                    style={{ background: isDark ? "rgba(196,181,253,0.55)" : "rgba(124,58,237,0.45)" }}
                   />
                 )}
               </Link>
@@ -150,30 +175,14 @@ export default function Navbar() {
         </div>
 
         {/* Right actions */}
-        <div className="flex items-center gap-2 shrink-0">
-          {/* Theme toggle */}
-          <button
-            onClick={() => setTheme(isDark ? "light" : "dark")}
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Theme toggle */}
+            <button
+              onClick={() => setTheme(isDark ? "light" : "dark")}
             aria-label="Toggle theme"
-            className="p-2 rounded-xl transition-all duration-300"
+            className="p-2 rounded-full glass-control"
             style={{
-              color: isDark ? "rgba(196,181,253,0.7)" : "rgba(109,40,217,0.75)",
-              background: isDark ? "rgba(139,92,246,0.08)" : "rgba(139,92,246,0.1)",
-              border: "1px solid var(--border)",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = isDark
-                ? "rgba(139,92,246,0.16)"
-                : "rgba(139,92,246,0.18)";
-              e.currentTarget.style.color = isDark ? "#c4b5fd" : "#6d28d9";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = isDark
-                ? "rgba(139,92,246,0.08)"
-                : "rgba(139,92,246,0.1)";
-              e.currentTarget.style.color = isDark
-                ? "rgba(196,181,253,0.7)"
-                : "rgba(109,40,217,0.75)";
+              color: isDark ? "#c4b5fd" : "#6d28d9",
             }}
           >
             <motion.div
@@ -189,11 +198,9 @@ export default function Navbar() {
           {/* Mobile toggle */}
           <button
             aria-label="Open menu"
-            className="lg:hidden p-2 rounded-xl transition-all duration-200"
+            className="lg:hidden p-2 rounded-xl glass-control"
             style={{
-              color: isDark ? "rgba(196,181,253,0.5)" : "rgba(109,40,217,0.65)",
-              background: isDark ? "rgba(139,92,246,0.08)" : "rgba(139,92,246,0.1)",
-              border: "1px solid var(--border)",
+              color: isDark ? "#c4b5fd" : "#6d28d9",
             }}
             onClick={() => setIsOpen(!isOpen)}
           >
@@ -210,17 +217,9 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute top-[72px] left-4 right-4 p-3 rounded-2xl lg:hidden flex flex-col"
+            className="glass-surface absolute top-[72px] left-4 right-4 p-3 rounded-2xl lg:hidden flex flex-col"
             style={{
-              background: isDark
-                ? "rgba(6,4,20,0.97)"
-                : "rgba(253,252,255,0.97)",
-              border: "1px solid var(--border)",
-              backdropFilter: "blur(24px)",
-              WebkitBackdropFilter: "blur(24px)",
-              boxShadow: isDark
-                ? "0 20px 60px rgba(0,0,0,0.7)"
-                : "0 20px 60px rgba(139,92,246,0.15)",
+              background: "var(--glass-nav-scrolled)",
             }}
           >
             {navLinks.map((link, idx) => {
@@ -234,31 +233,37 @@ export default function Navbar() {
                 >
                   <Link
                     href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200"
+                    onClick={(e) => handleNavClick(e, link)}
+                    className="relative flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition-colors duration-200"
                     style={{
-                      background: active
-                        ? isDark ? "rgba(139,92,246,0.12)" : "rgba(139,92,246,0.1)"
-                        : "transparent",
                       color: active
-                        ? isDark ? "#c4b5fd" : "#7c3aed"
-                        : isDark ? "rgba(196,181,253,0.5)" : "rgba(100,50,180,0.6)",
+                        ? isDark ? "#f3f2ff" : "#4c1d95"
+                        : isDark ? "rgba(196,181,253,0.7)" : "rgba(100,50,180,0.78)",
                     }}
                   >
-                    <div
-                      className="p-1.5 rounded-lg"
+                    <span
+                      className="flex items-center justify-center"
                       style={{
-                        background: active
-                          ? isDark ? "rgba(139,92,246,0.2)" : "rgba(139,92,246,0.15)"
-                          : isDark ? "rgba(139,92,246,0.08)" : "rgba(139,92,246,0.07)",
                         color: active
-                          ? isDark ? "#a78bfa" : "#7c3aed"
-                          : isDark ? "rgba(167,139,250,0.4)" : "rgba(109,40,217,0.4)",
+                          ? isDark ? "#c4b5fd" : "#6d28d9"
+                          : isDark ? "rgba(167,139,250,0.45)" : "rgba(109,40,217,0.45)",
                       }}
                     >
                       {link.icon}
-                    </div>
-                    <span className="text-sm font-medium">{link.name}</span>
+                    </span>
+                    <span>{link.name}</span>
+                    {active && (
+                      <motion.span
+                        layoutId="navActiveUnderlineMobile"
+                        className="absolute left-3 right-3 bottom-1 h-[2px] rounded-full"
+                        style={{
+                          background: isDark
+                            ? "linear-gradient(90deg, transparent, #c4b5fd 20%, #b06fec 80%, transparent)"
+                            : "linear-gradient(90deg, transparent, #7c3aed 20%, #8b5cf6 80%, transparent)",
+                        }}
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      />
+                    )}
                   </Link>
                 </motion.div>
               );

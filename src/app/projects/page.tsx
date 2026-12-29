@@ -1,7 +1,7 @@
 "use client";
 import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Globe, Palette, Video, LayoutGrid, type LucideIcon } from "lucide-react";
+import { ArrowLeft, Globe, Palette, Video, Camera, LayoutGrid, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import Navbar from "@/src/components/layout/NavbarComponents";
@@ -17,6 +17,7 @@ const tabs: { id: Tab; label: string; Icon: LucideIcon }[] = [
   { id: "all", label: "All Work", Icon: LayoutGrid },
   { id: "web", label: "Web Dev", Icon: Globe },
   { id: "design", label: "Design", Icon: Palette },
+  { id: "photography", label: "Photography", Icon: Camera },
   { id: "video", label: "Video", Icon: Video },
 ];
 
@@ -24,6 +25,7 @@ const tabColors: Record<Tab, string> = {
   all: "#a78bfa",
   web: "#a78bfa",
   design: "#f472b6",
+  photography: "#60a5fa",
   video: "#fb923c",
 };
 
@@ -37,15 +39,16 @@ export default function ProjectsPage() {
   const filtered = useMemo(() =>
     activeTab === "all"
       ? allProjects
-      : allProjects.filter((p) => p.type === activeTab),
+      : allProjects.filter((p) => p.category === activeTab),
     [activeTab]
   );
 
   const counts: Record<Tab, number> = useMemo(() => ({
     all: allProjects.length,
-    web: allProjects.filter((p) => p.type === "web").length,
-    design: allProjects.filter((p) => p.type === "design").length,
-    video: allProjects.filter((p) => p.type === "video").length,
+    web: allProjects.filter((p) => p.category === "web").length,
+    design: allProjects.filter((p) => p.category === "design").length,
+    photography: allProjects.filter((p) => p.category === "photography").length,
+    video: allProjects.filter((p) => p.category === "video").length,
   }), []);
 
   const accentColor = tabColors[activeTab];
@@ -64,7 +67,7 @@ export default function ProjectsPage() {
         }}
       />
 
-      <main className="relative pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+      <main className="relative pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 md:px-10 lg:px-16 max-w-7xl mx-auto">
 
         {/* Back button */}
         <motion.div
@@ -74,10 +77,8 @@ export default function ProjectsPage() {
         >
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium mb-12 group transition-colors"
-            style={{ color: "var(--text-3)" }}
-            onMouseEnter={(e) => e.currentTarget.style.color = isDark ? "#a78bfa" : "#7c3aed"}
-            onMouseLeave={(e) => e.currentTarget.style.color = "var(--text-3)"}
+            className="glass-control inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium mb-12 group"
+            style={{ color: isDark ? "#e9d5ff" : "#5b21b6" }}
           >
             <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-1" />
             Back to Home
@@ -94,18 +95,18 @@ export default function ProjectsPage() {
           <p className="text-xs font-bold tracking-[0.35em] uppercase mb-4" style={{ color: accentColor }}>
             Portfolio
           </p>
-          <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-none mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter leading-[1.05] mb-5 sm:mb-6 break-words">
             <span style={{ color: "var(--text-1)" }}>Selected</span>
             <br />
             <span
               className="text-transparent bg-clip-text"
               style={{ backgroundImage: `linear-gradient(135deg, ${accentColor}, ${isDark ? "#c4b5fd" : "#7c3aed"})` }}
             >
-              Work.
+              Projects.
             </span>
           </h1>
-          <p className="text-lg max-w-xl" style={{ color: "var(--text-2)" }}>
-            A curated collection of projects across web development, design, and video — each built with purpose and attention to detail.
+          <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--text-2)" }}>
+            A curated collection of projects across web development, design, and video each built with purpose and attention to detail.
           </p>
         </motion.div>
 
@@ -123,12 +124,12 @@ export default function ProjectsPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className="relative flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300"
+                aria-pressed={isActive}
+                className={`glass-control relative flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold ${
+                  isActive ? "is-active" : ""
+                }`}
                 style={{
-                  background: isActive ? `${color}18` : isDark ? "rgba(255,255,255,0.04)" : "rgba(255,255,255,0.6)",
-                  border: isActive ? `1px solid ${color}50` : isDark ? "1px solid rgba(255,255,255,0.07)" : "1px solid rgba(139,92,246,0.18)",
-                  color: isActive ? color : isDark ? "rgba(196,181,253,0.4)" : "rgba(80,40,160,0.55)",
-                  boxShadow: isActive ? `0 0 20px ${color}15` : "none",
+                  color: isActive ? color : isDark ? "rgba(233,213,255,0.72)" : "rgba(80,40,160,0.7)",
                 }}
               >
                 <tab.Icon size={13} />
@@ -136,8 +137,8 @@ export default function ProjectsPage() {
                 <span
                   className="text-[10px] font-mono px-1.5 py-0.5 rounded-md"
                   style={{
-                    background: isActive ? `${color}25` : isDark ? "rgba(255,255,255,0.06)" : "rgba(139,92,246,0.07)",
-                    color: isActive ? color : isDark ? "rgba(196,181,253,0.35)" : "rgba(80,40,160,0.45)",
+                    background: isActive ? `${color}25` : isDark ? "rgba(255,255,255,0.07)" : "rgba(139,92,246,0.08)",
+                    color: isActive ? color : isDark ? "rgba(233,213,255,0.6)" : "rgba(80,40,160,0.6)",
                   }}
                 >
                   {counts[tab.id]}
@@ -196,7 +197,7 @@ export default function ProjectsPage() {
           className="text-center text-xs mt-20 tracking-wider"
           style={{ color: "var(--text-3)" }}
         >
-          More projects coming soon — stay tuned.
+          More projects coming soon stay tuned.
         </motion.p>
       </main>
       <Footer />

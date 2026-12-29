@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0718"/>
+      <stop offset="55%" stop-color="#140a2b"/>
+      <stop offset="100%" stop-color="#05030c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="15%" r="70%">
+      <stop offset="0%" stop-color="#b06fec" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#b06fec" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="10%" cy="95%" r="60%">
+      <stop offset="0%" stop-color="#b06fec" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#b06fec" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <rect width="1600" height="900" fill="url(#glow2)"/>
+  
+    <rect x="64" y="150" width="380" height="240" rx="24" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)"/>
+    <circle cx="254" cy="270" r="56" fill="#b06fec" fill-opacity="0.2" stroke="#b06fec" stroke-opacity="0.6" stroke-width="2"/>
+    <path d="M240 244 L280 270 L240 296 Z" fill="#b06fec"/>
+    <rect x="520" y="170" width="980" height="380" rx="26" fill="#0a0718" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+    <text x="548" y="214" fill="rgba(196,181,253,0.6)" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.5">EDIT TIMELINE</text>
+    <rect x="540" y="240" width="260" height="40" rx="10" fill="#b06fec" fill-opacity="0.8"/><rect x="820" y="240" width="180" height="40" rx="10" fill="#c4b5fd" fill-opacity="0.55"/><rect x="1020" y="240" width="300" height="40" rx="10" fill="#b06fec" fill-opacity="0.45"/><rect x="540" y="300" width="420" height="40" rx="10" fill="#f0abfc" fill-opacity="0.4"/><rect x="980" y="300" width="200" height="40" rx="10" fill="#b06fec" fill-opacity="0.6"/>
+    <rect x="520" y="410" width="100" height="72" rx="10" fill="#b06fec" fill-opacity="0.18" stroke="rgba(255,255,255,0.12)"/><rect x="638" y="410" width="100" height="72" rx="10" fill="#b06fec" fill-opacity="0.33999999999999997" stroke="rgba(255,255,255,0.12)"/><rect x="756" y="410" width="100" height="72" rx="10" fill="#b06fec" fill-opacity="0.18" stroke="rgba(255,255,255,0.12)"/><rect x="874" y="410" width="100" height="72" rx="10" fill="#b06fec" fill-opacity="0.33999999999999997" stroke="rgba(255,255,255,0.12)"/><rect x="992" y="410" width="100" height="72" rx="10" fill="#b06fec" fill-opacity="0.18" stroke="rgba(255,255,255,0.12)"/><rect x="1110" y="410" width="100" height="72" rx="10" fill="#b06fec" fill-opacity="0.33999999999999997" stroke="rgba(255,255,255,0.12)"/>
+    <rect x="520" y="502" width="980" height="48" rx="14" fill="rgba(255,255,255,0.035)"/>
+    <circle cx="556" cy="526" r="8" fill="#b06fec"/>
+    <rect x="580" y="521" width="480" height="10" rx="5" fill="rgba(255,255,255,0.16)"/>
+  
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <rect x="64" y="56" rx="14" width="174" height="36" fill="#b06fec" fill-opacity="0.16" stroke="#b06fec" stroke-opacity="0.45"/>
+    <text x="86" y="80" fill="#b06fec" font-size="14" font-weight="700" letter-spacing="2.5">MULTICAM EDIT</text>
+    <text x="64" y="804" fill="#f3f2ff" font-size="52" font-weight="800" letter-spacing="-1.5">Timeline Breakdown</text>
+    <text x="64" y="846" fill="rgba(196,181,253,0.65)" font-size="20">Rhythm, transitions & sound design</text>
+  </g>
+</svg>

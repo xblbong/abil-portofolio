@@ -25,7 +25,7 @@ export default function WindmillCanvas() {
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full h-[300px] md:h-[400px] flex items-center justify-center overflow-hidden scale-75 md:scale-100">
+    <div ref={containerRef} className="w-full h-[240px] sm:h-[300px] md:h-[400px] flex items-center justify-center overflow-hidden scale-75 md:scale-100">
       {visible ? (
         <Suspense fallback={<div className="text-white/20 animate-pulse capitalize text-[10px] tracking-widest">Loading 3D...</div>}>
           <Spline 

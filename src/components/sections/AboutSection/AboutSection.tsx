@@ -1,12 +1,12 @@
 "use client";
 import { motion } from "framer-motion";
-import { MapPin, Zap, Camera, Code2, MousePointer2 } from "lucide-react";
+import { MapPin, Zap, Camera, Code2, MousePointer2, Download, ExternalLink } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useInViewOnce } from "@/src/hooks/useInViewOnce";
 
 const Lanyard = dynamic(() => import("../../canvas/Lanyard"), {
     ssr: false,
-    loading: () => <div className="h-[50rem] md:h-[45rem] w-full" />,
+    loading: () => <div className="h-[34rem] sm:h-[44rem] md:h-[45rem] w-full" />,
 });
 
 // Quick stats to give immediate context
@@ -23,21 +23,20 @@ export default function AboutSection() {
     return (
         <section
             id="about"
-            className="py-24 relative overflow-hidden"
-            style={{ background: "var(--bg-section)" }}
+            className="scroll-mt-24 py-16 sm:py-24 relative overflow-clip"
         >
             {/* Ambient glow blobs */}
-            <div
+            {/* <div
                 className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full -mr-64 -mt-64 pointer-events-none blur-layer"
                 style={{ background: "var(--glow-purple-sm)", filter: "blur(150px)" }}
             />
             <div
                 className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full -ml-48 -mb-48 pointer-events-none blur-layer"
                 style={{ background: "rgba(37,99,235,0.08)", filter: "blur(130px)" }}
-            />
+            /> */}
 
-            <div className="container mx-auto px-4 sm:px-6 md:px-12 lg:px-24 relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 relative z-10">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
                     {/* ── LEFT: LANYARD 3D ── */}
                     <motion.div
@@ -58,7 +57,7 @@ export default function AboutSection() {
                             {showLanyard ? (
                                 <Lanyard />
                             ) : (
-                                <div className="h-[50rem] md:h-[45rem] w-full flex items-center justify-center" aria-hidden>
+                                <div className="h-[34rem] sm:h-[44rem] md:h-[45rem] w-full flex items-center justify-center" aria-hidden>
                                     <div
                                         className="w-40 h-56 rounded-3xl animate-pulse"
                                         style={{
@@ -101,13 +100,13 @@ export default function AboutSection() {
                         {/* Heading */}
                         <div>
                             <h2
-                                className="text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95] mb-3"
+                                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95] mb-3"
                                 style={{ color: "var(--text-1)", letterSpacing: "-0.03em" }}
                             >
                                 Beyond
                             </h2>
                             <h2
-                                className="text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95] italic"
+                                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95] italic"
                                 style={{ letterSpacing: "-0.03em" }}
                             >
                                 <span
@@ -133,7 +132,7 @@ export default function AboutSection() {
                         </p>
 
                         {/* Highlight grid */}
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {highlights.map((h, i) => (
                                 <motion.div
                                     key={h.label}
@@ -141,11 +140,7 @@ export default function AboutSection() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: 0.25 + i * 0.08, duration: 0.45 }}
-                                    className="flex items-start gap-3 p-4 rounded-2xl"
-                                    style={{
-                                        background: "var(--input-bg)",
-                                        border: "1px solid var(--border)",
-                                    }}
+                                    className="glass-control flex items-start gap-3 p-4 rounded-2xl"
                                 >
                                     <div
                                         className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
@@ -179,7 +174,7 @@ export default function AboutSection() {
                             <motion.button
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.97 }}
-                                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl text-white font-bold text-sm tracking-wide"
+                                className="w-full flex sm:w-auto px-7 py-3.5 rounded-2xl text-white font-bold text-sm tracking-wide"
                                 style={{
                                     background: "linear-gradient(135deg, var(--purple-600), var(--purple-700))",
                                     boxShadow: "0 4px 20px rgba(124,58,237,0.3)",
@@ -187,21 +182,21 @@ export default function AboutSection() {
                                 onClick={() => window.location.href = "#contact"}
                             >
                                 Let&apos;s Work Together
+                                <ExternalLink size={16} className="ml-1.5" />   
                             </motion.button>
 
                             <motion.a
-                                href="https://drive.google.com/file/d/1QMyP9mYFZ9e542FZtQt1eFLhunBlcW_i/view?usp=sharing"
-                                download
+                                href="/file/Frontend-cv-SabilahMudrikah.pdf"
+                                download="Frontend-CV-Sabilah-Mudrikah.pdf"
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.97 }}
-                                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl text-sm font-bold tracking-wide transition-all duration-200"
+                                className="glass-control w-full sm:w-auto px-7 py-3.5 rounded-2xl text-sm font-bold tracking-wide inline-flex items-center justify-center gap-2"
                                 style={{
-                                    background: "var(--input-bg)",
-                                    border: "1px solid var(--border)",
-                                    color: "var(--text-2)",
+                                    color: "var(--text-1)",
                                 }}
                             >
                                 Download CV
+                                <Download size={16} />
                             </motion.a>
                         </div>
                     </motion.div>

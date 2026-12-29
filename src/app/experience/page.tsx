@@ -34,7 +34,7 @@ function ExperienceCard({
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
       viewport={{ once: true }}
-      className="group relative rounded-2xl p-6 transition-all duration-300"
+      className="glass-surface group relative rounded-2xl p-5 sm:p-6 transition-all duration-300"
       style={{
         background: isDark
           ? "linear-gradient(145deg, #0f0c1e, #0a0817)"
@@ -131,16 +131,14 @@ export default function ExperiencePage() {
         }}
       />
 
-      <main className="relative pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+      <main className="relative pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 md:px-10 lg:px-16 max-w-7xl mx-auto">
 
         {/* Back */}
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium mb-12 transition-colors"
-            style={{ color: "var(--text-3)" }}
-            onMouseEnter={(e) => e.currentTarget.style.color = isDark ? "#a78bfa" : "#7c3aed"}
-            onMouseLeave={(e) => e.currentTarget.style.color = "var(--text-3)"}
+            className="glass-control inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium mb-10 sm:mb-12"
+            style={{ color: isDark ? "#e9d5ff" : "#5b21b6" }}
           >
             <ArrowLeft size={15} />
             Back to Home
@@ -157,7 +155,7 @@ export default function ExperiencePage() {
           <p className="text-xs font-bold tracking-[0.35em] uppercase mb-4 text-purple-400">
             My Journey
           </p>
-          <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-none mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter leading-[1.05] mb-5 sm:mb-6 break-words">
             <span style={{ color: "var(--text-1)" }}>Growth &amp;</span>
             <br />
             <span
@@ -167,7 +165,7 @@ export default function ExperiencePage() {
               Impact.
             </span>
           </h1>
-          <p className="text-lg max-w-xl" style={{ color: "var(--text-2)" }}>
+          <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--text-2)" }}>
             Every role I&apos;ve taken has shaped how I think, build, and lead. Here&apos;s a chronological look at my professional journey.
           </p>
         </motion.div>
@@ -177,7 +175,7 @@ export default function ExperiencePage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25 }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10 sm:mb-16"
         >
           {stats.map((stat, idx) => (
             <div
@@ -209,7 +207,7 @@ export default function ExperiencePage() {
         />
 
         {/* Two-column Experience */}
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Professional */}
           <div>
             <motion.div

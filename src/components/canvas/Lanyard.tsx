@@ -30,7 +30,7 @@ export default function Lanyard() {
   }, []);
 
   return (
-    <div ref={containerRef} className="w-full h-[50rem] md:h-[45rem] cursor-grab active:cursor-grabbing">
+    <div ref={containerRef} className="w-full h-[34rem] sm:h-[44rem] md:h-[45rem] cursor-grab active:cursor-grabbing">
       {mounted ? (
         <Canvas
           frameloop={inView ? "always" : "never"}

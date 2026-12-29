@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════
-   DESIGN TOKENS — theme-aware CSS variables  
+   DESIGN TOKENS theme-aware CSS variables  
    next-themes adds class="dark" or class="light" to <html>
 ═══════════════════════════════════════════ */
 
@@ -10,7 +10,7 @@
 .dark {
   --bg-page:           #03020c;
   --bg-page-gradient:  linear-gradient(135deg, #03020c 0%, #060419 50%, #03020c 100%);
-  --bg-section:        #04030d;
+  --bg-section:        rgba(4, 3, 13, 0.26);
   --bg-surface:        linear-gradient(145deg, #110e22, #0a0817);
   --bg-surface-solid:  #0a0817;
   --bg-nav:            rgba(6, 4, 20, 0.88);
@@ -71,6 +71,60 @@
   --x: 50vw;
   --y: 50vh;
 
+  /* Liquid Glass — dark palette */
+  --glass-bg: radial-gradient(
+      120% 90% at 12% 0%,
+      rgba(176, 111, 236, 0.2) 0%,
+      transparent 58%
+    ),
+    linear-gradient(
+      160deg,
+      rgba(18, 12, 34, 0.52) 0%,
+      rgba(24, 16, 44, 0.42) 48%,
+      rgba(255, 255, 255, 0.06) 100%
+    );
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-rim: rgba(255, 255, 255, 0.28);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-nav-bg: rgba(12, 8, 26, 0.52);
+  --glass-nav-scrolled: rgba(12, 8, 26, 0.72);
+  --glass-nav-border: rgba(255, 255, 255, 0.08);
+  --glass-control-bg: linear-gradient(
+      155deg,
+      rgba(176, 111, 236, 0.14) 0%,
+      transparent 60%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(18, 12, 34, 0.55) 0%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+  --glass-control-border: rgba(255, 255, 255, 0.16);
+  --glass-control-hover-bg: linear-gradient(
+      155deg,
+      rgba(176, 111, 236, 0.22) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(18, 12, 34, 0.5) 0%,
+      rgba(255, 255, 255, 0.12) 100%
+    );
+  --glass-control-hover-border: rgba(196, 181, 253, 0.45);
+  --glass-active-bg: linear-gradient(
+      155deg,
+      rgba(176, 111, 236, 0.34) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(18, 12, 34, 0.5) 0%,
+      rgba(176, 111, 236, 0.22) 100%
+    );
+  --glass-active-border: rgba(176, 111, 236, 0.7);
+  --glass-active-glow: 0 0 22px rgba(176, 111, 236, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+
   /* Scrollbar */
   --scrollbar-thumb:       rgba(139, 92, 246, 0.3);
   --scrollbar-thumb-hover: rgba(139, 92, 246, 0.55);
@@ -101,8 +155,8 @@
   --border-active:     rgba(139, 92, 246, 0.68);
 
   --text-1:            #1e0845;
-  --text-2:            rgba(80, 40, 160, 0.78);
-  --text-3:            rgba(80, 40, 160, 0.42);
+  --text-2:            rgba(46, 16, 101, 0.82);
+  --text-3:            rgba(46, 16, 101, 0.56);
   --text-inv:          #f3f2ff;
 
   --shadow-card:       0 4px 24px rgba(139, 92, 246, 0.1);
@@ -140,6 +194,51 @@
 
   --scrollbar-thumb:       rgba(139, 92, 246, 0.22);
   --scrollbar-thumb-hover: rgba(139, 92, 246, 0.45);
+
+  /* Liquid Glass — light palette */
+  --glass-bg: radial-gradient(
+      120% 90% at 15% 0%,
+      rgba(176, 111, 236, 0.22) 0%,
+      transparent 60%
+    ),
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.44) 0%,
+      rgba(237, 224, 255, 0.28) 50%,
+      rgba(255, 255, 255, 0.22) 100%
+    );
+  --glass-border: rgba(139, 92, 246, 0.28);
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 10px 36px rgba(109, 40, 217, 0.15),
+    0 2px 8px rgba(139, 92, 246, 0.08);
+  --glass-nav-bg: rgba(255, 255, 255, 0.42);
+  --glass-nav-scrolled: rgba(255, 255, 255, 0.62);
+  --glass-nav-border: rgba(139, 92, 246, 0.16);
+  --glass-control-bg: radial-gradient(
+      120% 120% at 10% 0%,
+      rgba(176, 111, 236, 0.16) 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(237, 224, 255, 0.3) 100%
+    );
+  --glass-control-border: rgba(139, 92, 246, 0.26);
+  --glass-control-hover-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(226, 208, 255, 0.45) 100%
+  );
+  --glass-control-hover-border: rgba(139, 92, 246, 0.5);
+  --glass-active-bg: linear-gradient(
+    155deg,
+    rgba(139, 92, 246, 0.26) 0%,
+    rgba(124, 58, 237, 0.12) 100%
+  );
+  --glass-active-border: rgba(139, 92, 246, 0.55);
+  --glass-active-glow: 0 0 20px rgba(139, 92, 246, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 /* ═══════════════════════════════════════════
@@ -151,6 +250,7 @@ html {
   scrollbar-gutter: stable;
   /* Performance: tell browser content won't scroll horizontally */
   overflow-x: hidden;
+  background: var(--bg-page-gradient);
 }
 
 /* Custom scrollbar */
@@ -170,7 +270,7 @@ html {
 }
 
 body {
-  background: var(--bg-page-gradient);
+  background: transparent;
   color: var(--text-1);
   font-family: "Google Sans", var(--font-google-sans), system-ui, sans-serif;
   min-height: 100dvh;
@@ -183,12 +283,49 @@ body {
 }
 
 /* ═══════════════════════════════════════════
-   MOUSE GLOW — dark only
+   MOUSE GLOW dark only
    Composited with transform (no repaint of a fullscreen layer)
 ═══════════════════════════════════════════ */
 .mouse-glow {
   display: none;
 }
+
+/* Root-level liquid background layer — mounted once in app/layout.tsx */
+.liquid-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: #05030c;
+  background-image:
+    linear-gradient(180deg, rgba(5, 3, 14, 0.22), rgba(5, 3, 14, 0.46)),
+    url("/image/liquid-dark.jpeg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.light .liquid-backdrop {
+  background-color: #f4edff;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.02) 24%,
+      rgba(245, 238, 255, 0.04) 70%,
+      rgba(255, 255, 255, 0.28) 100%
+    ),
+    url("/image/liquid-light.jpeg");
+}
+
+/* Avoid fixed-background glitches on iOS/Android */
+@media (max-width: 767px) {
+  .liquid-backdrop,
+  .light .liquid-backdrop {
+    background-attachment: scroll;
+  }
+}
+
 .dark .mouse-glow {
   display: block;
   position: fixed;
@@ -214,31 +351,264 @@ body {
    NAVBAR STYLES
 ═══════════════════════════════════════════ */
 .navbar-bg {
-  background: var(--bg-nav);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--glass-nav-bg);
+  border: 1px solid var(--glass-nav-border);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--glass-rim);
   transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 .navbar-bg.scrolled {
-  background: var(--bg-nav-scrolled);
-  box-shadow: 0 4px 30px rgba(0,0,0,0.12), 0 0 0 1px var(--border);
+  background: var(--glass-nav-scrolled);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim);
 }
 
 /* ═══════════════════════════════════════════
-   UTILITY CLASSES — themed building blocks
+   AMBIENT MESH / AURORA BACKDROP
+   Cheap radial gradients (no filter blur), fixed behind content
+═══════════════════════════════════════════ */
+.ambient-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient-mesh span {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+  opacity: 0.9;
+}
+.ambient-blob-violet {
+  top: -18vh;
+  left: -10vw;
+  width: 62vw;
+  height: 62vw;
+  max-width: 900px;
+  max-height: 900px;
+  background: radial-gradient(
+    circle,
+    rgba(154, 72, 208, 0.22) 0%,
+    rgba(154, 72, 208, 0.08) 42%,
+    transparent 68%
+  );
+  animation: ambientDriftA 28s ease-in-out infinite alternate;
+}
+.ambient-blob-lavender {
+  top: 32vh;
+  right: -12vw;
+  width: 56vw;
+  height: 56vw;
+  max-width: 800px;
+  max-height: 800px;
+  background: radial-gradient(
+    circle,
+    rgba(176, 111, 236, 0.18) 0%,
+    rgba(176, 111, 236, 0.06) 45%,
+    transparent 70%
+  );
+  animation: ambientDriftB 34s ease-in-out infinite alternate;
+}
+.ambient-blob-indigo {
+  bottom: -22vh;
+  left: 24vw;
+  width: 52vw;
+  height: 52vw;
+  max-width: 760px;
+  max-height: 760px;
+  background: radial-gradient(
+    circle,
+    rgba(92, 96, 220, 0.14) 0%,
+    rgba(124, 58, 237, 0.06) 45%,
+    transparent 70%
+  );
+  animation: ambientDriftC 40s ease-in-out infinite alternate;
+}
+.light .ambient-mesh {
+  opacity: 0.9;
+}
+.light .ambient-blob-violet {
+  background: radial-gradient(
+    circle,
+    rgba(154, 72, 208, 0.32) 0%,
+    rgba(154, 72, 208, 0.12) 42%,
+    transparent 68%
+  );
+}
+.light .ambient-blob-lavender {
+  background: radial-gradient(
+    circle,
+    rgba(176, 111, 236, 0.28) 0%,
+    rgba(176, 111, 236, 0.1) 45%,
+    transparent 70%
+  );
+}
+.light .ambient-blob-indigo {
+  background: radial-gradient(
+    circle,
+    rgba(92, 96, 220, 0.22) 0%,
+    rgba(124, 58, 237, 0.1) 45%,
+    transparent 70%
+  );
+}
+@keyframes ambientDriftA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(6vw, 4vh, 0) scale(1.08); }
+}
+@keyframes ambientDriftB {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(-5vw, 3vh, 0) scale(1); }
+}
+@keyframes ambientDriftC {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-4vw, -4vh, 0) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-mesh span {
+    animation: none;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   LIQUID GLASS — shared surfaces & controls
+═══════════════════════════════════════════ */
+.glass-surface {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+.light .glass-surface {
+  backdrop-filter: blur(30px) saturate(180%) brightness(1.04);
+  -webkit-backdrop-filter: blur(30px) saturate(180%) brightness(1.04);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 0 30px rgba(255, 255, 255, 0.28);
+}
+.light .glass-control {
+  backdrop-filter: blur(26px) saturate(180%) brightness(1.03);
+  -webkit-backdrop-filter: blur(26px) saturate(180%) brightness(1.03);
+  box-shadow: inset 0 1px 0 var(--glass-rim),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.38),
+    0 2px 10px rgba(139, 92, 246, 0.12);
+}
+.light .glass-control:hover {
+  box-shadow: inset 0 1px 0 var(--glass-rim),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 6px 22px rgba(139, 92, 246, 0.2);
+}
+.light .navbar-bg {
+  backdrop-filter: blur(26px) saturate(180%) brightness(1.03);
+  -webkit-backdrop-filter: blur(26px) saturate(180%) brightness(1.03);
+  box-shadow: inset 0 1px 0 var(--glass-rim),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 8px 28px rgba(109, 40, 217, 0.1);
+}
+.glass-frame {
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.glass-control {
+  background: var(--glass-control-bg);
+  border: 1px solid var(--glass-control-border);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--glass-rim), 0 2px 10px rgba(0, 0, 0, 0.12);
+  transition: background 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease, transform 0.2s ease, color 0.25s ease;
+}
+.glass-control:hover {
+  background: var(--glass-control-hover-bg);
+  border-color: var(--glass-control-hover-border);
+  box-shadow: inset 0 1px 0 var(--glass-rim), 0 6px 20px rgba(139, 92, 246, 0.16);
+}
+.glass-control:active {
+  transform: scale(0.98);
+}
+.glass-control.is-active,
+.glass-control[aria-pressed="true"] {
+  background: var(--glass-active-bg);
+  border-color: var(--glass-active-border);
+  box-shadow: var(--glass-active-glow);
+}
+/* Always-dark glass for controls sitting on top of photos/scrims */
+.glass-control-dark {
+  background: linear-gradient(
+      155deg,
+      rgba(176, 111, 236, 0.16) 0%,
+      transparent 60%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(18, 12, 34, 0.58) 0%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+.glass-control-dark:hover {
+  background: linear-gradient(
+      155deg,
+      rgba(176, 111, 236, 0.24) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(18, 12, 34, 0.52) 0%,
+      rgba(255, 255, 255, 0.12) 100%
+    );
+  border-color: rgba(196, 181, 253, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 20px rgba(139, 92, 246, 0.18);
+}
+.glass-control-dark.is-active {
+  background: linear-gradient(
+      155deg,
+      rgba(176, 111, 236, 0.4) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(18, 12, 34, 0.5) 0%,
+      rgba(176, 111, 236, 0.24) 100%
+    );
+  border-color: rgba(196, 181, 253, 0.75);
+  box-shadow: 0 0 22px rgba(176, 111, 236, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.glass-project-card:hover {
+  border-color: var(--card-accent, var(--glass-control-hover-border));
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim),
+    0 12px 36px color-mix(in srgb, var(--card-accent, #a78bfa) 22%, transparent);
+}
+
+/* Fallback when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-surface,
+  .glass-control {
+    background: rgba(15, 12, 28, 0.92);
+  }
+  .light .glass-surface,
+  .light .glass-control,
+  .light .navbar-bg,
+  .light .themed-footer {
+    background: rgba(255, 253, 255, 0.94);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   UTILITY CLASSES themed building blocks
 ═══════════════════════════════════════════ */
 
 .themed-page {
-  background: var(--bg-page-gradient);
+  background: transparent;
   min-height: 100dvh;
   transition: background 0.4s ease;
 }
 
-.themed-section {
-  background: var(--bg-section);
-  transition: background 0.35s ease;
-}
 
 .themed-surface {
   background: var(--bg-surface);
@@ -252,16 +622,19 @@ body {
 }
 
 .themed-footer {
-  background: var(--bg-footer);
-  border-color: var(--border);
-  transition: background 0.35s ease;
+  background: var(--glass-nav-bg);
+  border-color: var(--glass-nav-border);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--glass-rim);
+  transition: background 0.35s ease, border-color 0.35s ease;
 }
 
 .text-themed-1 { color: var(--text-1); transition: color 0.25s ease; }
 .text-themed-2 { color: var(--text-2); transition: color 0.25s ease; }
 .text-themed-3 { color: var(--text-3); transition: color 0.25s ease; }
 
-/* Gradient text — adapts to theme */
+/* Gradient text adapts to theme */
 .gradient-text {
   background: linear-gradient(135deg, var(--purple-500) 0%, var(--purple-400) 50%, var(--purple-300) 100%);
   -webkit-background-clip: text;
@@ -270,7 +643,7 @@ body {
 }
 
 /* ═══════════════════════════════════════════
-   PERFORMANCE — GPU acceleration
+   PERFORMANCE GPU acceleration
 ═══════════════════════════════════════════ */
 
 /* Framer Motion animated elements */
@@ -278,12 +651,13 @@ body {
   will-change: transform, opacity;
 }
 
-/* All sections — contain painting to avoid full-page repaints */
-section {
-  contain: layout style;
+/* Section anchors clear the floating navbar; avoid layout containment so
+   sticky children and anchor scroll heights stay accurate */
+section[id] {
+  scroll-margin-top: 6rem;
 }
 
-/* Heavy blur elements — filters already get their own layer, no permanent will-change */
+/* Heavy blur elements filters already get their own layer, no permanent will-change */
 .blur-layer {
   transform: translateZ(0);
 }
@@ -372,7 +746,7 @@ section {
 }
 
 /* ═══════════════════════════════════════════
-   LIGHT THEME — section overrides
+   LIGHT THEME section overrides
 ═══════════════════════════════════════════ */
 
 /* Hero badge adapts */

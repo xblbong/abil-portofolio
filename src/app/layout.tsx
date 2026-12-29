@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import PageLoader from "../components/ui/PageLoader";
 import Providers from "../components/providers/Providers";
+import AmbientMesh from "../components/effect/AmbientMesh";
 import { Roboto } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 
@@ -13,6 +14,7 @@ const googleSans = Roboto({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://abil-portofolio-six.vercel.app"),
   title: "Sabilah Mudrikah | Frontend Developer",
   description:
     "Portofolio profesional Sabilah Mudrikah, ahli dalam React, Next.js, dan 3D Web Development.",
@@ -66,6 +68,8 @@ export default function RootLayout({
       </head>
       <body className={`${googleSans.variable} antialiased`}>
         <Providers>
+          <div aria-hidden className="liquid-backdrop" />
+          <AmbientMesh />
           <PageLoader minDuration={1000} />
           {children}
         </Providers>

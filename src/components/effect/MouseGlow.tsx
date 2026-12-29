@@ -12,7 +12,7 @@ export default function MouseGlow() {
     let rafId: number;
 
     const move = (e: MouseEvent) => {
-      // Cancel any pending frame — only apply the latest position
+      // Cancel any pending frame only apply the latest position
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         document.documentElement.style.setProperty("--x", `${e.clientX}px`);

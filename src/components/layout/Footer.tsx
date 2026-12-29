@@ -14,9 +14,7 @@ const socialLinks = [
 const quickLinks = [
   { name: "About", href: "/#about" },
   { name: "Skills", href: "/#skills" },
-  { name: "Projects", href: "/projects" },
-  { name: "Experience", href: "/experience" },
-  { name: "Certificates", href: "/certificates" },
+  { name: "Projects", href: "/#projects" },
   { name: "Contact", href: "/#contact" },
 ];
 
@@ -27,10 +25,7 @@ export default function Footer() {
   const isDark = mounted ? resolvedTheme === "dark" : true;
 
   return (
-    <footer
-      className="relative border-t themed-footer"
-      style={{ borderColor: "var(--border)" }}
-    >
+    <footer className="relative border-t themed-footer">
       {/* Top accent glow line */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-px pointer-events-none"
@@ -39,7 +34,7 @@ export default function Footer() {
         }}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-8 sm:py-10">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
 
           {/* Left: Branding block */}

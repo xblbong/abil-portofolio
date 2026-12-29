@@ -197,16 +197,14 @@ export default function CertificatesPage() {
         }}
       />
 
-      <main className="relative pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+      <main className="relative pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 md:px-10 lg:px-16 max-w-7xl mx-auto">
 
         {/* Back */}
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium mb-12 transition-colors"
-            style={{ color: "var(--text-3)" }}
-            onMouseEnter={(e) => e.currentTarget.style.color = isDark ? "#a78bfa" : "#7c3aed"}
-            onMouseLeave={(e) => e.currentTarget.style.color = "var(--text-3)"}
+            className="glass-control inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium mb-10 sm:mb-12"
+            style={{ color: isDark ? "#e9d5ff" : "#5b21b6" }}
           >
             <ArrowLeft size={15} />
             Back to Home
@@ -231,7 +229,7 @@ export default function CertificatesPage() {
             <ShieldCheck size={12} />
             Verified Credentials
           </div>
-          <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-none mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter leading-[1.05] mb-5 sm:mb-6 break-words">
             <span style={{ color: "var(--text-1)" }}>Proof of</span>
             <br />
             <span
@@ -241,7 +239,7 @@ export default function CertificatesPage() {
               Expertise.
             </span>
           </h1>
-          <p className="text-lg max-w-xl" style={{ color: "var(--text-2)" }}>
+          <p className="text-base sm:text-lg max-w-xl" style={{ color: "var(--text-2)" }}>
             Certifications and credentials that validate my technical skills and commitment to continuous learning.
           </p>
         </motion.div>

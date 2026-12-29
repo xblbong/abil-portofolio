@@ -8,13 +8,13 @@ export type RoleId = "frontend" | "design" | "photography" | "video";
 export const ROLE_PROJECT_TYPES: Record<RoleId, ProjectType[]> = {
   frontend: ["web"],
   design: ["design"],
-  photography: [],
+  photography: ["photography"],
   video: ["video"],
 };
 
 export const ROLE_LABELS: Record<RoleId, string> = {
-  frontend: "Frontend Dev",
-  design: "Graphic Design",
+  frontend: "Frontend Developer",
+  design: "UI/UX Designer",
   photography: "Photography",
   video: "Video Editing",
 };

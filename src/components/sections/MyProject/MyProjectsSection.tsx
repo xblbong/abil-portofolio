@@ -4,25 +4,26 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, ImageOff } from "lucide-react";
 import { useTheme } from "next-themes";
-import { featuredProjects } from "@/src/data/projects";
+import { featuredProjects, allProjects } from "@/src/data/projects";
 import ProjectCard from "../../canvas/ProjectCard";
-import { useRole, ROLE_PROJECT_TYPES, ROLE_LABELS } from "@/src/context/RoleContext";
+import { useRole, ROLE_PROJECT_TYPES, ROLE_LABELS, type RoleId } from "@/src/context/RoleContext";
+
+const filterRoles: RoleId[] = ["frontend", "design", "photography", "video"];
 
 export default function MyProjectsSection() {
-  const { activeRole } = useRole();
+  const { activeRole, setActiveRole } = useRole();
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
   const isDark = mounted ? resolvedTheme === "dark" : true;
 
   const allowedTypes = ROLE_PROJECT_TYPES[activeRole];
-  const visibleProjects = featuredProjects.filter((p) => allowedTypes.includes(p.type));
+  const visibleProjects = featuredProjects.filter((p) => allowedTypes.includes(p.category));
 
   return (
     <section
       id="projects"
-      className="py-24 relative overflow-hidden"
-      style={{ background: isDark ? "#04030c" : "transparent" }}
+      className="scroll-mt-24 py-16 sm:py-24 relative overflow-clip"
     >
       {/* Background glow */}
       <div
@@ -32,9 +33,9 @@ export default function MyProjectsSection() {
         }}
       />
 
-      <div className="relative container mx-auto px-6 md:px-12 lg:px-20 max-w-7xl">
+      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -44,7 +45,7 @@ export default function MyProjectsSection() {
             <p className="text-xs font-bold tracking-[0.3em] uppercase mb-3" style={{ color: "var(--purple-400)" }}>
               Featured Work
             </p>
-            <h2 className="text-4xl md:text-5xl font-black tracking-tighter leading-none">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter leading-none">
               <span style={{ color: "var(--text-1)" }}>Selected</span>{" "}
               <span
                 className="text-transparent bg-clip-text"
@@ -54,7 +55,7 @@ export default function MyProjectsSection() {
               </span>
             </h2>
             <p className="mt-3 text-sm max-w-md" style={{ color: "var(--text-2)" }}>
-              A few things I&apos;m proud of — {ROLE_LABELS[activeRole]} work, from real-world clients to personal experiments.
+              A few things I&apos;m proud of {ROLE_LABELS[activeRole]} work, from real-world clients to personal experiments.
             </p>
           </motion.div>
 
@@ -66,11 +67,9 @@ export default function MyProjectsSection() {
           >
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 group hover:-translate-y-0.5"
+              className="glass-control inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold group hover:-translate-y-0.5"
               style={{
-                background: "rgba(139,92,246,0.12)",
-                border: "1px solid rgba(139,92,246,0.3)",
-                color: "#a78bfa",
+                color: isDark ? "#f3f2ff" : "#4c1d95",
               }}
             >
               View All Work
@@ -79,7 +78,38 @@ export default function MyProjectsSection() {
           </motion.div>
         </div>
 
-        {/* Featured grid — filtered by active role */}
+        {/* Category filter pills synced with active role from #skills */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="flex flex-wrap gap-2 mb-10"
+        >
+          {filterRoles.map((role) => {
+            const active = activeRole === role;
+            return (
+              <button
+                key={role}
+                type="button"
+                onClick={() => setActiveRole(role)}
+                aria-pressed={active}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide glass-control ${
+                  active ? "is-active" : ""
+                }`}
+                style={{
+                  color: active
+                    ? isDark ? "#e9d5ff" : "#5b21b6"
+                    : isDark ? "rgba(255,255,255,0.62)" : "rgba(80,40,160,0.7)",
+                }}
+              >
+                {ROLE_LABELS[role]}
+              </button>
+            );
+          })}
+        </motion.div>
+
+        {/* Featured grid filtered by active role */}
         <AnimatePresence mode="wait">
           {visibleProjects.length > 0 ? (
             <motion.div
@@ -153,7 +183,7 @@ export default function MyProjectsSection() {
             onMouseEnter={(e) => e.currentTarget.style.color = isDark ? "#c4b5fd" : "#7c3aed"}
             onMouseLeave={(e) => e.currentTarget.style.color = "var(--text-3)"}
           >
-            See all {featuredProjects.length}+ projects
+            See all {allProjects.length} projects
             <ArrowRight size={13} />
           </Link>
         </motion.div>

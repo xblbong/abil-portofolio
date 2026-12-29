@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Instagram, Sparkles, ExternalLink, Send } from "lucide-react";
+import { Github, Linkedin, Instagram, Sparkles, ExternalLink, Download } from "lucide-react";
 import { useTheme } from "next-themes";
 import PremiumProfileCard from "../../canvas/PremiumProfileCard";
 import MouseGlow from "../../effect/MouseGlow";
@@ -16,7 +16,7 @@ export default function HeroSection() {
         <>
             <MouseGlow />
             <section
-                className="relative min-h-screen mt-10 flex items-center justify-center py-20 lg:py-0 overflow-hidden px-4 sm:px-8"
+                className="relative min-h-screen flex items-center justify-center pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-20 overflow-clip px-4 sm:px-8"
             >
                 {/* Background Ambient Glow */}
                 <div
@@ -28,7 +28,7 @@ export default function HeroSection() {
                         filter: "blur(120px)",
                     }}
                 />
-                {/* Secondary glow light theme — always rendered, opacity controls visibility */}
+                {/* Secondary glow light theme always rendered, opacity controls visibility */}
                 <div
                     className="absolute top-1/4 right-1/4 w-[300px] h-[300px] rounded-full z-0 pointer-events-none blur-layer transition-opacity duration-500"
                     style={{
@@ -60,13 +60,12 @@ export default function HeroSection() {
                                 color: isDark ? "#c4b5fd" : "#7c3aed",
                             }}
                         >
-                            <Sparkles size={14} className="animate-pulse" style={{ color: isDark ? "#a78bfa" : "#8b5cf6" }} />
                             <span className="font-medium tracking-wide">Available for New Projects</span>
                         </div>
 
                         {/* Heading */}
                         <h1
-                            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] mb-6 tracking-tight"
+                            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.15] mb-6 tracking-tight"
                             style={{ color: "var(--text-1)" }}
                         >
                             Hi! I&apos;m <br />
@@ -100,7 +99,7 @@ export default function HeroSection() {
                                 href="#projects"
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
-                                className="group px-8 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all"
+                                className="group w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all"
                                 style={{
                                     background: isDark
                                         ? "#ffffff"
@@ -129,24 +128,24 @@ export default function HeroSection() {
                             </motion.a>
 
                             <motion.a
-                                href="https://drive.google.com/file/d/1QMyP9mYFZ9e542FZtQt1eFLhunBlcW_i/view?usp=sharing"
-                                download="Frontend-cv-SabilahMudrikah.pdf"
+                                href="/file/Frontend-cv-SabilahMudrikah.pdf"
+                                download="Frontend-CV-Sabilah-Mudrikah.pdf"
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
-                                className="px-8 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all"
+                                className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all"
                                 style={{
                                     background: isDark ? "rgba(255,255,255,0.05)" : "rgba(139,92,246,0.08)",
                                     border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(139,92,246,0.22)",
                                     color: "var(--text-1)",
                                 }}
                             >
-                                <Send size={18} />
                                 Download CV
+                                <Download size={18} />
                             </motion.a>
                         </div>
 
                         {/* Social Links */}
-                        <div className="mt-12 flex items-center gap-8">
+                        <div className="mt-8 sm:mt-12 flex items-center gap-6 sm:gap-8">
                             {[
                                 { icon: Github, link: "https://github.com/xblbong" },
                                 { icon: Linkedin, link: "https://www.linkedin.com/in/sabilah-mudrikah-41b21b301/" },

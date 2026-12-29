@@ -1,4 +1,5 @@
 "use client";
+import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { ShieldCheck, Search, ArrowRight } from "lucide-react";
@@ -19,8 +20,7 @@ export default function CertificatesSection() {
   return (
     <section
       id="certificates"
-      className="py-24 relative overflow-hidden"
-      style={{ background: "var(--bg-section)" }}
+      className="scroll-mt-24 py-16 sm:py-24 relative overflow-clip"
     >
       {/* Ambient glow */}
       <div
@@ -30,9 +30,9 @@ export default function CertificatesSection() {
         }}
       />
 
-      <div className="relative container mx-auto px-4 sm:px-6 md:px-12 lg:px-20 max-w-7xl">
+      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -50,7 +50,7 @@ export default function CertificatesSection() {
               <ShieldCheck size={11} />
               Verified Credentials
             </div>
-            <h2 className="text-4xl md:text-5xl font-black tracking-tighter leading-none">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter leading-none">
               <span style={{ color: "var(--text-1)" }}>Proof of</span>{" "}
               <span
                 className="text-transparent bg-clip-text"
@@ -60,7 +60,7 @@ export default function CertificatesSection() {
               </span>
             </h2>
             <p className="mt-3 text-sm max-w-md" style={{ color: "var(--text-2)" }}>
-              Certifications that validate my skills — from national licensing to global platforms.
+              Certifications that validate my skills from national licensing to global platforms.
             </p>
           </motion.div>
 
@@ -85,7 +85,7 @@ export default function CertificatesSection() {
           </motion.div>
         </div>
 
-        {/* Certificate Grid — featured only */}
+        {/* Certificate Grid featured only */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {featuredCertificates.map((cert, idx) => {
             const color = catColors[cert.category] ?? "#a78bfa";
@@ -98,18 +98,13 @@ export default function CertificatesSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1, duration: 0.5 }}
                 viewport={{ once: true }}
-                className="group relative rounded-2xl overflow-hidden transition-all duration-300"
-                style={{
-                  background: "var(--bg-surface)",
-                  border: "1px solid var(--border)",
-                }}
+                className="glass-surface glass-project-card group relative rounded-2xl overflow-hidden transition-all duration-300"
+                style={{ "--card-accent": color } as CSSProperties}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.border = `1px solid ${color}35`;
-                  e.currentTarget.style.boxShadow = `0 8px 32px rgba(0,0,0,0.5)`;
+                  e.currentTarget.style.borderColor = `${color}55`;
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.border = "1px solid var(--border)";
-                  e.currentTarget.style.boxShadow = "none";
+                  e.currentTarget.style.borderColor = "";
                 }}
               >
                 {/* Image */}

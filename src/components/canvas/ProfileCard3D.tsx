@@ -8,7 +8,7 @@ import { useRole, ROLE_LABELS, type RoleId } from "@/src/context/RoleContext";
 interface ProfileCardProps {
   imageUrl?: string;
   name: string;
-  tagline: string;
+  tagline?: string;
 }
 
 const roles: { id: RoleId; Icon: typeof Code2; color: string }[] = [
@@ -46,10 +46,10 @@ export default function ProfileCard3D({ imageUrl, name, tagline }: ProfileCardPr
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={{ perspective: 1200 }}
-      className="relative w-full max-w-[340px] sm:max-w-[360px] lg:max-w-[380px]"
+      className="relative w-full max-w-[320px] sm:max-w-[350px] lg:max-w-[380px]"
     >
       <motion.div
-        className="relative w-full aspect-[3/4.3] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl"
+        className="glass-frame relative w-full aspect-[3/4.3] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#080614]"
         style={{
           rotateX,
           rotateY,
@@ -63,28 +63,29 @@ export default function ProfileCard3D({ imageUrl, name, tagline }: ProfileCardPr
             alt={name}
             fill
             sizes="(max-width: 640px) 340px, 380px"
-            className="object-cover object-top"
+            className="object-cover object-bottom transition-transform duration-700 hover:scale-110"
           />
         )}
 
-        {/* Layer 2: Dark gradient scrim */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#05030c] via-[#05030c]/60 to-transparent" />
+        {/* Layer 2: Tight bottom scrim — keeps face and eyes clear */}
+        <div className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-[#05030c] via-[#05030c]/78 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#05030c]/30 via-transparent to-transparent" />
 
         {/* Layer 3: Content */}
-        <div className="absolute inset-0 z-10 p-6 sm:p-7 flex flex-col justify-end">
+        <div className="absolute inset-0 z-10 p-5 sm:p-7 flex flex-col justify-end">
           {/* Active role badge */}
-          <div className="mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10 w-fit">
+          <div className="glass-control glass-control-dark mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full w-fit">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_#10b981]" />
-            <span className="text-[10px] tracking-[0.15em] text-white/90 font-bold uppercase">
+            <span className="text-[10px] tracking-[0.15em] text-white/90 font-bold capitalize leading-none">
               {ROLE_LABELS[activeRole]}
             </span>
           </div>
 
           {/* Identity */}
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-none">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-none">
             {name}
           </h2>
-          <p className="text-purple-400 font-medium text-sm mt-1.5 leading-snug">
+          <p className="text-purple-400 font-medium text-sm leading-snug mt-1.5">
             {tagline}
           </p>
 
@@ -102,14 +103,14 @@ export default function ProfileCard3D({ imageUrl, name, tagline }: ProfileCardPr
             <a
               href="mailto:sblhh.m@gmail.com"
               aria-label="Email"
-              className="p-2.5 rounded-xl bg-white text-black hover:bg-purple-500 hover:text-white transition-all duration-300 active:scale-95 shadow-lg shadow-white/5"
+              className="p-2.5 rounded-xl bg-white text-black hover:bg-purple-500 hover:text-white transition-all duration-300 active:scale-95 shadow-lg shadow-white/10 ring-1 ring-white/30 hover:ring-purple-300/60"
             >
               <Mail size={16} />
             </a>
           </div>
 
           {/* Role switcher */}
-          <div className="mt-5 pt-5 border-t border-white/10 grid grid-cols-2 gap-2">
+          <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-white/10 grid grid-cols-2 gap-1.5 sm:gap-2">
             {roles.map(({ id, Icon, color }) => {
               const active = activeRole === id;
               return (
@@ -120,16 +121,11 @@ export default function ProfileCard3D({ imageUrl, name, tagline }: ProfileCardPr
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.96 }}
                   aria-pressed={active}
-                  className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-left transition-all duration-300 backdrop-blur-md"
+                  className={`glass-control glass-control-dark flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl text-left min-w-0 ${
+                    active ? "is-active" : ""
+                  }`}
                   style={{
-                    background: active
-                      ? `linear-gradient(135deg, ${color}55, ${color}22)`
-                      : "rgba(0,0,0,0.45)",
-                    border: active
-                      ? `1px solid ${color}90`
-                      : "1px solid rgba(255,255,255,0.1)",
-                    boxShadow: active ? `0 0 18px ${color}30` : "none",
-                    color: active ? "#ffffff" : "rgba(255,255,255,0.65)",
+                    color: active ? "#ffffff" : "rgba(255,255,255,0.78)",
                   }}
                 >
                   <Icon
@@ -137,7 +133,7 @@ export default function ProfileCard3D({ imageUrl, name, tagline }: ProfileCardPr
                     style={{ color: active ? "#ffffff" : color }}
                     className="shrink-0"
                   />
-                  <span className="text-[11px] font-semibold leading-tight tracking-wide">
+                  <span className="text-[10px] sm:text-[11px] font-semibold leading-tight tracking-wide min-w-0 break-words">
                     {ROLE_LABELS[id]}
                   </span>
                 </motion.button>

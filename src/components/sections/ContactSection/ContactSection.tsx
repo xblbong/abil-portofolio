@@ -34,21 +34,17 @@ export default function ContactSection() {
 
   // Shared card style
   const cardStyle = {
-    background: isDark
-      ? "rgba(255,255,255,0.025)"
-      : "rgba(255,255,255,0.7)",
-    border: isDark
-      ? "1px solid rgba(139,92,246,0.15)"
-      : "1px solid rgba(139,92,246,0.2)",
-    backdropFilter: "blur(16px)",
-    WebkitBackdropFilter: "blur(16px)",
+    background: "var(--glass-bg)",
+    border: "1px solid var(--glass-border)",
+    backdropFilter: "blur(28px) saturate(175%)",
+    WebkitBackdropFilter: "blur(28px) saturate(175%)",
+    boxShadow: "var(--glass-shadow), inset 0 1px 0 var(--glass-rim)",
   };
 
   return (
     <section
       id="contact"
-      className="py-24 relative overflow-hidden"
-      style={{ background: isDark ? "#050505" : "transparent" }}
+      className="scroll-mt-24 py-16 sm:py-24 relative overflow-clip"
     >
       {/* Ambient glow */}
       <div
@@ -59,10 +55,10 @@ export default function ContactSection() {
         }}
       />
 
-      <div className="relative container mx-auto px-4 sm:px-6 max-w-6xl">
+      <div className="relative w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
 
         {/* ── Section Header ── */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 sm:mb-16">
           {/* Eyebrow */}
           <div
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-bold tracking-[0.25em] uppercase mb-6"
@@ -80,7 +76,7 @@ export default function ContactSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-6xl lg:text-7xl font-black leading-none mb-5"
+            className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black leading-[1.05] mb-4 sm:mb-5"
             style={{ color: "var(--text-1)", letterSpacing: "-0.03em" }}
           >
             Let&apos;s{" "}
@@ -113,7 +109,7 @@ export default function ContactSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             whileHover={{ y: -4 }}
-            className="lg:col-span-2 rounded-3xl p-8 flex flex-col justify-between min-h-[220px] transition-all duration-300"
+            className="lg:col-span-2 rounded-3xl p-5 sm:p-8 flex flex-col justify-between min-h-[200px] sm:min-h-[220px] transition-all duration-300"
             style={{
               ...cardStyle,
               boxShadow: isDark ? "none" : "0 4px 24px rgba(139,92,246,0.08)",
@@ -135,17 +131,19 @@ export default function ContactSection() {
               {/* Copy button */}
               <button
                 onClick={copyToClipboard}
-                className="flex items-center gap-2 px-4 py-2 rounded-full text-[11px] font-bold tracking-widest transition-all duration-200"
+                className={`glass-control flex items-center gap-2 px-4 py-2 rounded-full text-[11px] font-bold tracking-widest ${
+                  copied ? "is-active" : ""
+                }`}
                 style={{
-                  background: copied
-                    ? "rgba(34,197,94,0.12)"
-                    : isDark ? "rgba(255,255,255,0.06)" : "rgba(139,92,246,0.08)",
-                  border: copied
-                    ? "1px solid rgba(34,197,94,0.3)"
-                    : "1px solid var(--border)",
                   color: copied
-                    ? "#22c55e"
-                    : isDark ? "rgba(196,181,253,0.7)" : "#7c3aed",
+                    ? isDark ? "#86efac" : "#15803d"
+                    : isDark ? "#e9d5ff" : "#5b21b6",
+                  boxShadow: copied
+                    ? "0 0 18px rgba(34,197,94,0.2), inset 0 1px 0 rgba(255,255,255,0.28)"
+                    : "inset 0 1px 0 var(--glass-rim), 0 2px 10px rgba(0,0,0,0.12)",
+                  borderColor: copied
+                    ? "rgba(34,197,94,0.45)"
+                    : "var(--glass-control-border)",
                 }}
               >
                 {copied ? <Check size={11} /> : <Copy size={11} />}
@@ -159,7 +157,7 @@ export default function ContactSection() {
               </p>
               <a
                 href={`mailto:${email}`}
-                className="text-xl md:text-2xl lg:text-3xl font-bold transition-colors duration-200 break-all"
+                className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold transition-colors duration-200 break-all"
                 style={{ color: "var(--text-1)" }}
                 onMouseEnter={(e) => e.currentTarget.style.color = isDark ? "#a78bfa" : "#7c3aed"}
                 onMouseLeave={(e) => e.currentTarget.style.color = "var(--text-1)"}
@@ -187,7 +185,7 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="rounded-3xl p-8 flex flex-col justify-center items-center text-center gap-4 transition-all duration-300"
+            className="rounded-3xl p-5 sm:p-8 flex flex-col justify-center items-center text-center gap-4 transition-all duration-300"
             style={cardStyle}
           >
             <div
@@ -228,7 +226,7 @@ export default function ContactSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.15 + idx * 0.08 }}
               whileHover={{ y: -4 }}
-              className="rounded-3xl p-7 flex flex-col justify-between min-h-[160px] group transition-all duration-300 cursor-pointer"
+              className="rounded-3xl p-5 sm:p-7 flex flex-col justify-between min-h-[150px] sm:min-h-[160px] group transition-all duration-300 cursor-pointer"
               style={cardStyle}
               onMouseEnter={(e) => {
                 e.currentTarget.style.border = `1px solid ${social.accentColor}50`;
@@ -236,7 +234,7 @@ export default function ContactSection() {
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.border = cardStyle.border as string;
-                e.currentTarget.style.boxShadow = "none";
+                e.currentTarget.style.boxShadow = cardStyle.boxShadow as string;
               }}
             >
               <div className="flex items-center justify-between">
@@ -281,7 +279,7 @@ export default function ContactSection() {
         >
           {/* Header bar */}
           <div
-            className="flex items-center gap-3 px-7 pt-6 pb-4"
+            className="flex items-center gap-3 px-5 sm:px-7 pt-5 sm:pt-6 pb-4"
             style={{ borderBottom: isDark ? "1px solid rgba(255,255,255,0.06)" : "1px solid rgba(139,92,246,0.1)" }}
           >
             <div

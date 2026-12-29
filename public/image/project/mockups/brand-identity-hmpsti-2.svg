@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0718"/>
+      <stop offset="55%" stop-color="#140a2b"/>
+      <stop offset="100%" stop-color="#05030c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="15%" r="70%">
+      <stop offset="0%" stop-color="#9d54e0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#9d54e0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="10%" cy="95%" r="60%">
+      <stop offset="0%" stop-color="#9d54e0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#9d54e0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <rect width="1600" height="900" fill="url(#glow2)"/>
+  
+    <g transform="translate(927.9999999999999, 378)">
+      <rect x="-120" y="-120" width="240" height="240" rx="48" fill="#9d54e0" fill-opacity="0.12" stroke="#9d54e0" stroke-opacity="0.5" stroke-width="2"/>
+      <path d="M-52 -64 L0 64 L52 -64 M-20 -64 L0 -18 L20 -64 M-44 16 H44" fill="none" stroke="#9d54e0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(950, 240)">
+      <text x="0" y="0" fill="rgba(196,181,253,0.55)" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3">COLOR SYSTEM</text>
+      <rect x="0" y="26" width="62" height="62" rx="14" fill="#b06fec" stroke="rgba(255,255,255,0.18)" stroke-width="2"/><rect x="86" y="26" width="62" height="62" rx="14" fill="#7c3aed" stroke="rgba(255,255,255,0.18)" stroke-width="2"/><rect x="172" y="26" width="62" height="62" rx="14" fill="#c4b5fd" stroke="rgba(255,255,255,0.18)" stroke-width="2"/><rect x="258" y="26" width="62" height="62" rx="14" fill="#f3f2ff" stroke="rgba(255,255,255,0.18)" stroke-width="2"/><rect x="344" y="26" width="62" height="62" rx="14" fill="#1c0838" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+      <text x="0" y="150" fill="rgba(196,181,253,0.55)" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3">TYPOGRAPHY</text>
+      <text x="0" y="206" fill="#f3f2ff" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">Aa</text>
+      <text x="96" y="184" fill="rgba(255,255,255,0.8)" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600">Headline / Bold</text>
+      <text x="96" y="210" fill="rgba(196,181,253,0.6)" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14">Body / Regular — Aa Bb Cc</text>
+    </g>
+    <rect x="64" y="450" width="360" height="210" rx="22" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+    <rect x="96" y="490" width="180" height="16" rx="8" fill="#9d54e0" fill-opacity="0.7"/>
+    <rect x="96" y="524" width="280" height="10" rx="5" fill="rgba(255,255,255,0.18)"/>
+    <rect x="96" y="548" width="220" height="10" rx="5" fill="rgba(255,255,255,0.12)"/>
+    <rect x="96" y="582" width="120" height="34" rx="17" fill="#9d54e0" fill-opacity="0.25" stroke="#9d54e0" stroke-opacity="0.6"/>
+  
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <rect x="64" y="56" rx="14" width="150" height="36" fill="#9d54e0" fill-opacity="0.16" stroke="#9d54e0" stroke-opacity="0.45"/>
+    <text x="86" y="80" fill="#9d54e0" font-size="14" font-weight="700" letter-spacing="2.5">STATIONERY</text>
+    <text x="64" y="804" fill="#f3f2ff" font-size="52" font-weight="800" letter-spacing="-1.5">Brand Applications</text>
+    <text x="64" y="846" fill="rgba(196,181,253,0.65)" font-size="20">Logo, palette & print mockups</text>
+  </g>
+</svg>

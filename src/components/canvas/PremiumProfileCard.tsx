@@ -63,7 +63,7 @@ export default function PremiumProfileCard({
         ref={cardRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="pc-card relative w-full aspect-[3/4.5] sm:aspect-[3/4.2] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl transition-transform duration-200 ease-out touch-none"
+        className="pc-card glass-frame relative w-full aspect-[3/4.5] sm:aspect-[3/4.2] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden transition-transform duration-200 ease-out touch-none"
         style={{
             transform: 'rotateX(var(--rotate-x)) rotateY(var(--rotate-y))',
             transformStyle: 'preserve-3d'
@@ -80,7 +80,7 @@ export default function PremiumProfileCard({
             fill
             priority
             sizes="(max-width: 640px) 320px, 400px"
-            className="object-cover transition-transform duration-700 hover:scale-110"
+            className="object-cover object-bottom transition-transform duration-700 hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/20 to-transparent" />
         </div>
