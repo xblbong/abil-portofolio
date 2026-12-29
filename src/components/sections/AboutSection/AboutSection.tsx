@@ -69,8 +69,7 @@ export default function AboutSection() {
                             )}
                         </div>
                         <p
-                            className="text-center text-xs italic mt-2 inline-flex items-center justify-center gap-1.5"
-                            style={{ color: "var(--text-3)" }}
+                            className="body-readable text-center text-xs italic mt-2 inline-flex items-center justify-center gap-1.5"
                         >
                             <MousePointer2 size={13} />
                             Try dragging my ID card
@@ -87,7 +86,7 @@ export default function AboutSection() {
                     >
                         {/* Eyebrow */}
                         <div
-                            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-[0.25em] uppercase w-fit"
+                            className="typo-label lg-refract inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-[0.25em] uppercase w-fit"
                             style={{
                                 background: "rgba(139,92,246,0.1)",
                                 border: "1px solid rgba(139,92,246,0.25)",
@@ -99,36 +98,19 @@ export default function AboutSection() {
 
                         {/* Heading */}
                         <div>
-                            <h2
-                                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95] mb-3"
-                                style={{ color: "var(--text-1)", letterSpacing: "-0.03em" }}
-                            >
+                            <h2 className="heading-primary text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95] tracking-[-0.03em] mb-3">
                                 Beyond
                             </h2>
-                            <h2
-                                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95] italic"
-                                style={{ letterSpacing: "-0.03em" }}
-                            >
-                                <span
-                                    className="text-transparent bg-clip-text"
-                                    style={{
-                                        backgroundImage: "linear-gradient(135deg, var(--purple-400), var(--purple-500), #93c5fd)",
-                                    }}
-                                >
-                                    the code.
-                                </span>
+                            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95] tracking-[-0.03em] italic">
+                                <span className="heading-accent">the code.</span>
                             </h2>
                         </div>
 
                         {/* Description */}
-                        <p
-                            className="text-base md:text-lg leading-relaxed"
-                            style={{ color: "var(--text-2)" }}
-                        >
+                        <p className="body-readable text-base md:text-lg leading-relaxed">
                             I&apos;m <span className="font-semibold" style={{ color: "var(--text-1)" }}>Sabilah Mudrikah</span>,
                             a Frontend Developer from Malang, Indonesia. I build fast, responsive interfaces
-                            with <span className="font-semibold" style={{ color: "var(--text-1)" }}>React, Next.js</span>, and a design-first mindset —
-                            blending technical precision with a creative eye shaped by photography and video.
+                            with <span className="font-semibold" style={{ color: "var(--text-1)" }}>React, Next.js</span>, and a design-first mindset                            blending technical precision with a creative eye shaped by photography and video.
                         </p>
 
                         {/* Highlight grid */}
@@ -158,10 +140,7 @@ export default function AboutSection() {
                                         >
                                             {h.label}
                                         </p>
-                                        <p
-                                            className="text-[11px] mt-0.5 leading-snug"
-                                            style={{ color: "var(--text-3)" }}
-                                        >
+                                        <p className="body-readable text-[11px] mt-0.5 leading-snug">
                                             {h.sub}
                                         </p>
                                     </div>

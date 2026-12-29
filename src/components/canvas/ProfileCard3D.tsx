@@ -67,14 +67,14 @@ export default function ProfileCard3D({ imageUrl, name, tagline }: ProfileCardPr
           />
         )}
 
-        {/* Layer 2: Tight bottom scrim — keeps face and eyes clear */}
+        {/* Layer 2: Tight bottom scrim keeps face and eyes clear */}
         <div className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-[#05030c] via-[#05030c]/78 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#05030c]/30 via-transparent to-transparent" />
 
         {/* Layer 3: Content */}
         <div className="absolute inset-0 z-10 p-5 sm:p-7 flex flex-col justify-end">
           {/* Active role badge */}
-          <div className="glass-control glass-control-dark mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full w-fit">
+          <div className="glass-control glass-control-dark lg-refract mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full w-fit">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_#10b981]" />
             <span className="text-[10px] tracking-[0.15em] text-white/90 font-bold capitalize leading-none">
               {ROLE_LABELS[activeRole]}
@@ -121,7 +121,7 @@ export default function ProfileCard3D({ imageUrl, name, tagline }: ProfileCardPr
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.96 }}
                   aria-pressed={active}
-                  className={`glass-control glass-control-dark flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl text-left min-w-0 ${
+                  className={`glass-control glass-control-dark lg-refract flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl text-left min-w-0 ${
                     active ? "is-active" : ""
                   }`}
                   style={{

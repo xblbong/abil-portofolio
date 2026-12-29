@@ -21,9 +21,9 @@
   --border-hover:      rgba(139, 92, 246, 0.38);
   --border-active:     rgba(139, 92, 246, 0.65);
 
-  --text-1:            #f3f2ff;
-  --text-2:            rgba(196, 181, 253, 0.65);
-  --text-3:            rgba(196, 181, 253, 0.38);
+  --text-1:            #f8f7ff;
+  --text-2:            rgba(230, 222, 255, 0.82);
+  --text-3:            rgba(196, 181, 253, 0.6);
   --text-inv:          #1c0838;
 
   /* Purple accents (consistent across themes) */
@@ -585,6 +585,108 @@ body {
     0 12px 36px color-mix(in srgb, var(--card-accent, #a78bfa) 22%, transparent);
 }
 
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY — luminous semi-translucent glass + layered shadow
+═══════════════════════════════════════════ */
+/* ═══════════════════════════════════════════
+   SHARED HEADING SYSTEM — matches "Beyond the code."
+═══════════════════════════════════════════ */
+.heading-primary {
+  color: #f8f7ff;
+}
+.heading-accent {
+  color: #ede9fe;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .heading-accent {
+    background-image: linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #ede9fe 52%,
+      #8b5cf6 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+.light .heading-primary {
+  color: #1e0845;
+}
+.light .heading-accent {
+  color: #4c1d95;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .light .heading-accent {
+    background-image: linear-gradient(
+      135deg,
+      #3b0f7a 0%,
+      #5b21b6 48%,
+      #7c3aed 100%
+    );
+  }
+}
+.body-readable {
+  color: rgba(243, 241, 255, 0.9);
+  text-shadow:
+    0 1px 1px rgba(5, 3, 12, 0.65),
+    0 2px 5px rgba(5, 3, 12, 0.3),
+    0 0 14px rgba(154, 72, 208, 0.22);
+}
+.typo-label {
+  color: rgba(237, 226, 255, 0.9);
+  text-shadow:
+    0 1px 1px rgba(5, 3, 12, 0.6),
+    0 0 12px rgba(176, 111, 236, 0.28);
+}
+.light .body-readable {
+  color: rgba(46, 16, 101, 0.88);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 3px rgba(139, 92, 246, 0.14),
+    0 0 12px rgba(168, 85, 247, 0.16);
+}
+.light .typo-label {
+  color: rgba(76, 29, 149, 0.9);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8),
+    0 0 10px rgba(168, 85, 247, 0.16);
+}
+/* Minimal localized scrims — only for text sitting directly on bright wave streaks */
+.text-scrim-soft {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 5, 18, 0.38) 0%,
+    rgba(8, 5, 18, 0.22) 70%,
+    transparent 100%
+  );
+  border-radius: 0.5rem;
+}
+.light .text-scrim-soft {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.24) 70%,
+    transparent 100%
+  );
+}
+
+/* ═══════════════════════════════════════════
+   LIQUID GLASS REFRACTION (SVG displacement + subtle RGB split)
+   Applied only to surfaces/pills/framing — never to text glyphs.
+═══════════════════════════════════════════ */
+.lg-refract {
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+}
+@supports (backdrop-filter: url(#lg-filter)) {
+  .lg-refract,
+  .light .lg-refract {
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: url(#lg-filter) saturate(170%);
+  }
+}
+
 /* Fallback when backdrop-filter is unsupported */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-surface,
@@ -654,7 +756,7 @@ body {
 /* Section anchors clear the floating navbar; avoid layout containment so
    sticky children and anchor scroll heights stay accurate */
 section[id] {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 7.5rem;
 }
 
 /* Heavy blur elements filters already get their own layer, no permanent will-change */
@@ -666,11 +768,6 @@ section[id] {
    NAVBAR UTILITY
 ═══════════════════════════════════════════ */
 @layer utilities {
-  .text-outline-soft {
-    text-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.45),
-      0 0 6px rgba(0, 0, 0, 0.35);
-  }
   .perspective-1000 {
     perspective: 1000px;
   }

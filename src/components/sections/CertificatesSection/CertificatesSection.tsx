@@ -40,7 +40,7 @@ export default function CertificatesSection() {
             viewport={{ once: true }}
           >
             <div
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase mb-4"
+              className="typo-label inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase mb-4"
               style={{
                 background: "rgba(167,139,250,0.1)",
                 border: "1px solid rgba(167,139,250,0.2)",
@@ -50,17 +50,12 @@ export default function CertificatesSection() {
               <ShieldCheck size={11} />
               Verified Credentials
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter leading-none">
-              <span style={{ color: "var(--text-1)" }}>Proof of</span>{" "}
-              <span
-                className="text-transparent bg-clip-text"
-                style={{ backgroundImage: "linear-gradient(135deg, var(--purple-400), var(--purple-300))" }}
-              >
-                Expertise.
-              </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-[0.95] tracking-[-0.03em]">
+              <span className="heading-primary">Proof of</span>{" "}
+              <span className="heading-accent italic">Expertise.</span>
             </h2>
-            <p className="mt-3 text-sm max-w-md" style={{ color: "var(--text-2)" }}>
-              Certifications that validate my skills from national licensing to global platforms.
+            <p className="body-readable mt-3 text-sm max-w-md">
+              Certifications that validate my skills — from national licensing to global platforms.
             </p>
           </motion.div>
 

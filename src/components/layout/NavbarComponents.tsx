@@ -97,7 +97,7 @@ export default function Navbar() {
   return (
     <header className="select-none fixed top-0 left-0 right-0 z-50 flex justify-center p-3 sm:p-4 transition-all duration-300">
       <nav
-        className={`navbar-bg w-full max-w-6xl px-4 sm:px-6 py-2.5 sm:py-3 flex justify-between items-center rounded-full transition-all duration-500 ${
+        className={`navbar-bg lg-refract w-full max-w-6xl px-4 sm:px-6 py-2.5 sm:py-3 flex justify-between items-center rounded-full transition-all duration-500 ${
           scrolled ? "scrolled" : ""
         }`}
       >

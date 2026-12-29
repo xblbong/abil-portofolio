@@ -115,7 +115,7 @@ export default function ProjectsPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25 }}
-          className="flex flex-wrap gap-2 mb-12"
+          className="flex flex-wrap items-center gap-2 pt-1 sm:pt-2 mb-10 sm:mb-12"
         >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;

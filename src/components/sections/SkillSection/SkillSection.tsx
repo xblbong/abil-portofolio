@@ -219,19 +219,11 @@ export default function SkillsSection() {
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.8 }}
                         >
-                            <h2
-                                className="text-4xl md:text-6xl font-black italic capitalize leading-[1.05] mb-6"
-                                style={{ color: "var(--text-1)" }}
-                            >
+                            <h2 className="heading-primary text-4xl sm:text-5xl md:text-6xl font-black leading-[0.95] tracking-[-0.03em] mb-6">
                                 Technical <br />
-                                <span
-                                    className="text-transparent bg-clip-text pr-2"
-                                    style={{ backgroundImage: isDark ? "linear-gradient(135deg, #b06fec, #e9d5ff)" : "linear-gradient(135deg, #7c3aed, #a78bfa)" }}
-                                >
-                                    Skills
-                                </span>
+                                <span className="heading-accent italic pr-2">Skills</span>
                             </h2>
-                            <p className="text-lg max-w-xl" style={{ color: "var(--text-2)" }}>
+                            <p className="body-readable text-base sm:text-lg max-w-xl">
                                 Technologies and tools I use to craft modern, responsive, and user-friendly digital experiences.
                                 Pick a role on the card to see the matching tools and projects.
                             </p>

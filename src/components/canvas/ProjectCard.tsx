@@ -113,10 +113,7 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
           >
             {project.title}
           </h3>
-          <p
-            className="text-[13px] leading-relaxed line-clamp-2 mb-4 flex-grow"
-            style={{ color: "var(--text-2)" }}
-          >
+          <p className="body-readable text-[13px] leading-relaxed line-clamp-2 mb-4 flex-grow">
             {project.summary}
           </p>
 

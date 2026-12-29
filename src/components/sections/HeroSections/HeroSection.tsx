@@ -49,7 +49,7 @@ export default function HeroSection() {
                     >
                         {/* Badge */}
                         <div
-                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs sm:text-sm mb-6 backdrop-blur-md"
+                            className="lg-refract inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs sm:text-sm mb-6"
                             style={{
                                 background: isDark
                                     ? "rgba(255,255,255,0.05)"
@@ -60,34 +60,19 @@ export default function HeroSection() {
                                 color: isDark ? "#c4b5fd" : "#7c3aed",
                             }}
                         >
-                            <span className="font-medium tracking-wide">Available for New Projects</span>
+                            <span className="typo-label font-medium tracking-wide">Available for New Projects</span>
                         </div>
 
                         {/* Heading */}
-                        <h1
-                            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.15] mb-6 tracking-tight"
-                            style={{ color: "var(--text-1)" }}
-                        >
-                            Hi! I&apos;m <br />
-                            <span
-                                className="bg-clip-text text-transparent"
-                                style={{
-                                    backgroundImage: isDark
-                                        ? "linear-gradient(135deg, #b06fec, #c4b5fd, #ffffff)"
-                                        : "linear-gradient(135deg, #6d28d9, #8b5cf6, #a78bfa)",
-                                }}
-                            >
-                                Sabilah Mudrikah
-                            </span>
-                        </h1>
+                        <div className="heading-primary text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black leading-[1.3] mb-6">
+                            <p>Hi! I&apos;m </p>
+                            <h1 className="heading-accent text-4xl sm:text-5xl md:text-6xl lg:text-7xl">Sabilah Mudrikah</h1>
+                        </div>
 
                         {/* Description */}
-                        <p
-                            className="text-base sm:text-lg md:text-xl max-w-xl mb-10 leading-relaxed font-light"
-                            style={{ color: "var(--text-2)" }}
-                        >
+                        <p className="body-readable text-base sm:text-lg md:text-xl max-w-xl mb-10 leading-relaxed font-light">
                             Crafting{" "}
-                            <span className="font-medium" style={{ color: "var(--text-1)" }}>
+                            <span className="heading-primary font-medium">
                                 high-end digital experiences
                             </span>{" "}
                             through modern frontend development and minimalist design.

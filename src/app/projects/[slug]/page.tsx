@@ -356,7 +356,7 @@ export default async function ProjectDetailPage({
               ) : (
                 <span className="glass-control inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-medium" style={{ color: "var(--text-2)" }}>
                   <Archive size={13} />
-                  Live site is offline — archived case study
+                  Live site is offline archived case study
                 </span>
               )}
             </div>

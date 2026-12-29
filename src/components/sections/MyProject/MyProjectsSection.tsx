@@ -42,20 +42,15 @@ export default function MyProjectsSection() {
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
           >
-            <p className="text-xs font-bold tracking-[0.3em] uppercase mb-3" style={{ color: "var(--purple-400)" }}>
+            <p className="typo-label text-xs font-bold tracking-[0.3em] uppercase mb-3" style={{ color: isDark ? "#c4b5fd" : "#6d28d9" }}>
               Featured Work
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter leading-none">
-              <span style={{ color: "var(--text-1)" }}>Selected</span>{" "}
-              <span
-                className="text-transparent bg-clip-text"
-                style={{ backgroundImage: isDark ? "linear-gradient(135deg, #a78bfa, #c4b5fd)" : "linear-gradient(135deg, #7c3aed, #a78bfa)" }}
-              >
-                Projects.
-              </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-[0.95] tracking-[-0.03em]">
+              <span className="heading-primary">Selected</span>{" "}
+              <span className="heading-accent italic">Projects.</span>
             </h2>
-            <p className="mt-3 text-sm max-w-md" style={{ color: "var(--text-2)" }}>
-              A few things I&apos;m proud of {ROLE_LABELS[activeRole]} work, from real-world clients to personal experiments.
+            <p className="body-readable mt-3 text-sm max-w-md">
+              A few things I&apos;m proud of — {ROLE_LABELS[activeRole]} work, from real-world clients to personal experiments.
             </p>
           </motion.div>
 
@@ -67,7 +62,7 @@ export default function MyProjectsSection() {
           >
             <Link
               href="/projects"
-              className="glass-control inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold group hover:-translate-y-0.5"
+              className="glass-control lg-refract inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold group hover:-translate-y-0.5"
               style={{
                 color: isDark ? "#f3f2ff" : "#4c1d95",
               }}
@@ -84,7 +79,7 @@ export default function MyProjectsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="flex flex-wrap gap-2 mb-10"
+          className="flex flex-wrap items-center gap-2 pt-1 sm:pt-2 mb-10 sm:mb-12"
         >
           {filterRoles.map((role) => {
             const active = activeRole === role;
@@ -178,10 +173,10 @@ export default function MyProjectsSection() {
         >
           <Link
             href="/projects"
-            className="flex items-center gap-2 text-sm font-medium transition-colors duration-200"
-            style={{ color: "var(--text-3)" }}
+            className="body-readable inline-flex items-center gap-2 text-sm font-semibold transition-colors duration-200"
+            style={{ color: isDark ? "#f1ecff" : "#2e1065" }}
             onMouseEnter={(e) => e.currentTarget.style.color = isDark ? "#c4b5fd" : "#7c3aed"}
-            onMouseLeave={(e) => e.currentTarget.style.color = "var(--text-3)"}
+            onMouseLeave={(e) => e.currentTarget.style.color = isDark ? "#f1ecff" : "#2e1065"}
           >
             See all {allProjects.length} projects
             <ArrowRight size={13} />

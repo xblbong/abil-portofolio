@@ -3,6 +3,7 @@ import "./globals.css";
 import PageLoader from "../components/ui/PageLoader";
 import Providers from "../components/providers/Providers";
 import AmbientMesh from "../components/effect/AmbientMesh";
+import LiquidGlassFilter from "../components/effect/LiquidGlassFilter";
 import { Roboto } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 
@@ -68,6 +69,7 @@ export default function RootLayout({
       </head>
       <body className={`${googleSans.variable} antialiased`}>
         <Providers>
+          <LiquidGlassFilter />
           <div aria-hidden className="liquid-backdrop" />
           <AmbientMesh />
           <PageLoader minDuration={1000} />
