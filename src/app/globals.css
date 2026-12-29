@@ -150,13 +150,13 @@
   --bg-nav-scrolled:   rgba(255, 255, 255, 0.95);
   --bg-footer:         rgba(243, 232, 255, 0.6);
 
-  --border:            rgba(139, 92, 246, 0.18);
-  --border-hover:      rgba(139, 92, 246, 0.42);
+  --border:            #E2E8F0;
+  --border-hover:      #C7D2FE;
   --border-active:     rgba(139, 92, 246, 0.68);
 
-  --text-1:            #1e0845;
-  --text-2:            rgba(46, 16, 101, 0.82);
-  --text-3:            rgba(46, 16, 101, 0.56);
+  --text-1:            #1E1B4B;
+  --text-2:            #334155;
+  --text-3:            #64748B;
   --text-inv:          #f3f2ff;
 
   --shadow-card:       0 4px 24px rgba(139, 92, 246, 0.1);
@@ -186,10 +186,10 @@
   --footer-social-hover-fg: #7c3aed;
   --footer-social-hover-bg: rgba(139,92,246,0.12);
   --footer-social-hover-border: rgba(139,92,246,0.35);
-  --footer-divider: rgba(139,92,246,0.12);
+  --footer-divider: #E2E8F0;
 
   --input-bg:          rgba(255,255,255,0.7);
-  --input-border:      rgba(139,92,246,0.22);
+  --input-border:      #E2E8F0;
   --input-focus:       rgba(139,92,246,0.55);
 
   --scrollbar-thumb:       rgba(139, 92, 246, 0.22);
@@ -207,13 +207,13 @@
       rgba(237, 224, 255, 0.28) 50%,
       rgba(255, 255, 255, 0.22) 100%
     );
-  --glass-border: rgba(139, 92, 246, 0.28);
+  --glass-border: rgba(226, 232, 240, 0.95);
   --glass-rim: rgba(255, 255, 255, 0.95);
-  --glass-shadow: 0 10px 36px rgba(109, 40, 217, 0.15),
-    0 2px 8px rgba(139, 92, 246, 0.08);
+  --glass-shadow: 0 10px 36px rgba(109, 40, 217, 0.12),
+    0 2px 8px rgba(139, 92, 246, 0.06);
   --glass-nav-bg: rgba(255, 255, 255, 0.42);
   --glass-nav-scrolled: rgba(255, 255, 255, 0.62);
-  --glass-nav-border: rgba(139, 92, 246, 0.16);
+  --glass-nav-border: rgba(226, 232, 240, 0.9);
   --glass-control-bg: radial-gradient(
       120% 120% at 10% 0%,
       rgba(176, 111, 236, 0.16) 0%,
@@ -224,7 +224,7 @@
       rgba(255, 255, 255, 0.5) 0%,
       rgba(237, 224, 255, 0.3) 100%
     );
-  --glass-control-border: rgba(139, 92, 246, 0.26);
+  --glass-control-border: rgba(226, 232, 240, 0.95);
   --glass-control-hover-bg: linear-gradient(
     155deg,
     rgba(255, 255, 255, 0.72) 0%,
@@ -611,7 +611,7 @@ body {
   }
 }
 .light .heading-primary {
-  color: #1e0845;
+  color: #1E1B4B;
 }
 .light .heading-accent {
   color: #4c1d95;
@@ -640,17 +640,17 @@ body {
     0 0 12px rgba(176, 111, 236, 0.28);
 }
 .light .body-readable {
-  color: rgba(46, 16, 101, 0.88);
+  color: #334155;
   text-shadow:
     0 1px 0 rgba(255, 255, 255, 0.8),
-    0 1px 3px rgba(139, 92, 246, 0.14),
-    0 0 12px rgba(168, 85, 247, 0.16);
+    0 1px 3px rgba(139, 92, 246, 0.12),
+    0 0 12px rgba(168, 85, 247, 0.12);
 }
 .light .typo-label {
-  color: rgba(76, 29, 149, 0.9);
+  color: #64748B;
   text-shadow:
     0 1px 0 rgba(255, 255, 255, 0.8),
-    0 0 10px rgba(168, 85, 247, 0.16);
+    0 0 10px rgba(168, 85, 247, 0.12);
 }
 /* Minimal localized scrims — only for text sitting directly on bright wave streaks */
 .text-scrim-soft {

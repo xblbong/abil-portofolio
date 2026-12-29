@@ -174,9 +174,9 @@ export default function MyProjectsSection() {
           <Link
             href="/projects"
             className="body-readable inline-flex items-center gap-2 text-sm font-semibold transition-colors duration-200"
-            style={{ color: isDark ? "#f1ecff" : "#2e1065" }}
+            style={{ color: isDark ? "#f1ecff" : "#1E1B4B" }}
             onMouseEnter={(e) => e.currentTarget.style.color = isDark ? "#c4b5fd" : "#7c3aed"}
-            onMouseLeave={(e) => e.currentTarget.style.color = isDark ? "#f1ecff" : "#2e1065"}
+            onMouseLeave={(e) => e.currentTarget.style.color = isDark ? "#f1ecff" : "#1E1B4B"}
           >
             See all {allProjects.length} projects
             <ArrowRight size={13} />

@@ -27,7 +27,7 @@ export default function ContactSection() {
   };
 
   const socialLinks = [
-    { name: "GitHub",    icon: Github,    link: "https://github.com/xblbong", accentColor: isDark ? "rgba(255,255,255,0.9)" : "#1c0838" },
+    { name: "GitHub",    icon: Github,    link: "https://github.com/xblbong", accentColor: isDark ? "rgba(255,255,255,0.9)" : "#1E1B4B" },
     { name: "LinkedIn",  icon: Linkedin,  link: "https://www.linkedin.com/in/sabilah-mudrikah-41b21b301/", accentColor: "#0a66c2" },
     { name: "Instagram", icon: Instagram, link: "https://www.instagram.com/sblhh.m/", accentColor: "#e1306c" },
   ];

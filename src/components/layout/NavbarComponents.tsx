@@ -136,17 +136,17 @@ export default function Navbar() {
                 className="group relative px-3.5 py-2 text-sm font-medium transition-colors duration-200"
                 style={{
                   color: active
-                    ? isDark ? "#f3f2ff" : "#4c1d95"
-                    : isDark ? "rgba(196,181,253,0.62)" : "rgba(100,50,180,0.68)",
+                    ? isDark ? "#f3f2ff" : "#1E1B4B"
+                    : isDark ? "rgba(196,181,253,0.62)" : "#64748B",
                 }}
                 onMouseEnter={(e) => {
                   if (!active) {
-                    e.currentTarget.style.color = isDark ? "rgba(233,213,255,0.95)" : "rgba(76,29,149,0.95)";
+                    e.currentTarget.style.color = isDark ? "rgba(233,213,255,0.95)" : "#334155";
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!active) {
-                    e.currentTarget.style.color = isDark ? "rgba(196,181,253,0.62)" : "rgba(100,50,180,0.68)";
+                    e.currentTarget.style.color = isDark ? "rgba(196,181,253,0.62)" : "#64748B";
                   }
                 }}
               >
@@ -237,8 +237,8 @@ export default function Navbar() {
                     className="relative flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition-colors duration-200"
                     style={{
                       color: active
-                        ? isDark ? "#f3f2ff" : "#4c1d95"
-                        : isDark ? "rgba(196,181,253,0.7)" : "rgba(100,50,180,0.78)",
+                        ? isDark ? "#f3f2ff" : "#1E1B4B"
+                        : isDark ? "rgba(196,181,253,0.7)" : "#64748B",
                     }}
                   >
                     <span
