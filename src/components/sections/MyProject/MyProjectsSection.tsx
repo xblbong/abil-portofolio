@@ -50,7 +50,7 @@ export default function MyProjectsSection() {
               <span className="heading-accent italic">Projects.</span>
             </h2>
             <p className="body-readable mt-3 text-sm max-w-md">
-              A few things I&apos;m proud of — {ROLE_LABELS[activeRole]} work, from real-world clients to personal experiments.
+              A few things I&apos;m proud of {ROLE_LABELS[activeRole]} work, from real-world clients to personal experiments.
             </p>
           </motion.div>
 
