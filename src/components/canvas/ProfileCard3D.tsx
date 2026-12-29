@@ -1,213 +1,150 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useTheme } from "next-themes";
-
-interface Skill {
-  label: string;
-  value: number;
-  color: string;
-}
+import { Code2, Palette, Camera, Film, ArrowUpRight, Mail } from "lucide-react";
+import { useRole, ROLE_LABELS, type RoleId } from "@/src/context/RoleContext";
 
 interface ProfileCardProps {
   imageUrl?: string;
   name: string;
   tagline: string;
-  skills: Skill[];
 }
 
-export default function ProfileCard3D({ imageUrl, name, tagline, skills }: ProfileCardProps) {
+const roles: { id: RoleId; Icon: typeof Code2; color: string }[] = [
+  { id: "frontend", Icon: Code2, color: "#b06fec" },
+  { id: "design", Icon: Palette, color: "#9d54e0" },
+  { id: "photography", Icon: Camera, color: "#815CAD" },
+  { id: "video", Icon: Film, color: "#9A48D0" },
+];
+
+export default function ProfileCard3D({ imageUrl, name, tagline }: ProfileCardProps) {
+  const { activeRole, setActiveRole } = useRole();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
   const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
 
-  const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => { setMounted(true); }, []);
-  const isDark = mounted ? resolvedTheme === "dark" : true;
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["8deg", "-8deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-8deg", "8deg"]);
 
-  const [isMobile, setIsMobile] = React.useState(false);
-  React.useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
-  }, []);
-
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], isMobile ? ["0deg", "0deg"] : ["12deg", "-12deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], isMobile ? ["0deg", "0deg"] : ["-12deg", "12deg"]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") return;
     const rect = e.currentTarget.getBoundingClientRect();
     x.set((e.clientX - rect.left) / rect.width - 0.5);
     y.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
-  const handleMouseLeave = () => { x.set(0); y.set(0); };
+  const handlePointerLeave = () => { x.set(0); y.set(0); };
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1.2 }}
-      transition={{ duration: 0.8 }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      initial={{ opacity: 0, scale: 0.95 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       style={{ perspective: 1200 }}
-      className="relative group cursor-pointer"
+      className="relative w-full max-w-[340px] sm:max-w-[360px] lg:max-w-[380px]"
     >
       <motion.div
-        className="relative w-72 h-[430px] md:w-80 md:h-[490px] rounded-[2.5rem] flex flex-col items-center justify-center p-8 text-center overflow-hidden"
+        className="relative w-full aspect-[3/4.3] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl"
         style={{
           rotateX,
           rotateY,
-          background: isDark
-            ? "linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(124,58,237,0.04) 100%)"
-            : "linear-gradient(155deg, #5b21b6 0%, #7c3aed 42%, #8b5cf6 78%, #a78bfa 100%)",
-          border: isDark
-            ? "1px solid rgba(139,92,246,0.2)"
-            : "1px solid rgba(196,181,253,0.4)",
-          boxShadow: isDark
-            ? "0 24px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05)"
-            : "0 24px 60px rgba(91,33,182,0.5), 0 8px 24px rgba(139,92,246,0.35), inset 0 1px 0 rgba(255,255,255,0.3)",
-          backdropFilter: isDark ? "blur(24px)" : "none",
+          transformStyle: "preserve-3d",
         }}
       >
-        {/* Hover shimmer overlay */}
-        <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[2.5rem]"
-          style={{
-            background: isDark
-              ? "radial-gradient(circle at 75% 20%, rgba(176,111,236,0.14), transparent 55%)"
-              : "radial-gradient(circle at 75% 20%, rgba(255,255,255,0.14), transparent 55%)",
-          }}
-        />
-
-        {/* Top highlight line */}
-        <div
-          className="absolute inset-x-10 top-0 h-px"
-          style={{
-            background: isDark
-              ? "linear-gradient(90deg, transparent, rgba(196,181,253,0.3), transparent)"
-              : "linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)",
-          }}
-        />
-
-        {/* Avatar */}
-        <div className="relative mb-5">
-          <div
-            className="absolute -inset-2 rounded-full blur-xl opacity-35 group-hover:opacity-65 transition-opacity"
-            style={{ background: isDark ? "#9d54e0" : "rgba(255,255,255,0.55)" }}
+        {/* Layer 1: Full-bleed photo */}
+        {imageUrl && (
+          <Image
+            src={imageUrl}
+            alt={name}
+            fill
+            sizes="(max-width: 640px) 340px, 380px"
+            className="object-cover object-top"
           />
-          <div
-            className="relative w-28 h-28 rounded-full p-[3px] transition-transform duration-500 group-hover:scale-105"
-            style={{
-              background: isDark
-                ? "linear-gradient(135deg, #b06fec, #6d28d9)"
-                : "linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.55))",
-            }}
-          >
-            <div
-              className="w-full h-full rounded-full overflow-hidden"
-              style={{ background: isDark ? "#141020" : "#f5eeff" }}
-            >
-              <img
-                src={imageUrl}
-                alt={name}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-              />
-            </div>
-          </div>
-        </div>
+        )}
 
-        {/* Name + Tagline */}
-        <div className="relative z-10 w-full">
-          <h3
-            className="text-xl font-bold mb-1.5 tracking-tight"
-            style={{ color: isDark ? "#f3f2ff" : "#ffffff" }}
-          >
+        {/* Layer 2: Dark gradient scrim */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#05030c] via-[#05030c]/60 to-transparent" />
+
+        {/* Layer 3: Content */}
+        <div className="absolute inset-0 z-10 p-6 sm:p-7 flex flex-col justify-end">
+          {/* Active role badge */}
+          <div className="mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/10 w-fit">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_#10b981]" />
+            <span className="text-[10px] tracking-[0.15em] text-white/90 font-bold uppercase">
+              {ROLE_LABELS[activeRole]}
+            </span>
+          </div>
+
+          {/* Identity */}
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-none">
             {name}
-          </h3>
-          <p
-            className="italic text-xs leading-relaxed mb-7 px-1"
-            style={{ color: isDark ? "rgba(196,181,253,0.68)" : "rgba(255,255,255,0.8)" }}
-          >
+          </h2>
+          <p className="text-purple-400 font-medium text-sm mt-1.5 leading-snug">
             {tagline}
           </p>
 
-          {/* Skill bars */}
-          <div className="w-full space-y-3.5 text-left">
-            {skills.map((skill, index) => (
-              <div key={skill.label} className="w-full">
-                <div
-                  className="flex justify-between text-[9px] uppercase tracking-[0.18em] mb-1 font-bold"
-                  style={{ color: isDark ? "rgba(255,255,255,0.43)" : "rgba(255,255,255,0.75)" }}
-                >
-                  <span>{skill.label}</span>
-                  <span>{skill.value}%</span>
-                </div>
-                <div
-                  className="h-1 w-full rounded-full overflow-hidden"
+          {/* Short links */}
+          <div className="mt-4 flex items-center justify-between">
+            <a
+              href="https://instagram.com/sblhh.m"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/85 hover:text-purple-400 transition-colors font-mono text-xs sm:text-sm flex items-center gap-1"
+            >
+              @sblhh.m
+              <ArrowUpRight size={13} />
+            </a>
+            <a
+              href="mailto:sblhh.m@gmail.com"
+              aria-label="Email"
+              className="p-2.5 rounded-xl bg-white text-black hover:bg-purple-500 hover:text-white transition-all duration-300 active:scale-95 shadow-lg shadow-white/5"
+            >
+              <Mail size={16} />
+            </a>
+          </div>
+
+          {/* Role switcher */}
+          <div className="mt-5 pt-5 border-t border-white/10 grid grid-cols-2 gap-2">
+            {roles.map(({ id, Icon, color }) => {
+              const active = activeRole === id;
+              return (
+                <motion.button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveRole(id)}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  aria-pressed={active}
+                  className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-left transition-all duration-300 backdrop-blur-md"
                   style={{
-                    background: isDark ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.2)",
+                    background: active
+                      ? `linear-gradient(135deg, ${color}55, ${color}22)`
+                      : "rgba(0,0,0,0.45)",
+                    border: active
+                      ? `1px solid ${color}90`
+                      : "1px solid rgba(255,255,255,0.1)",
+                    boxShadow: active ? `0 0 18px ${color}30` : "none",
+                    color: active ? "#ffffff" : "rgba(255,255,255,0.65)",
                   }}
                 >
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.value}%` }}
-                    transition={{ duration: 1.4, delay: index * 0.18, ease: "easeOut" }}
-                    className="h-full rounded-full"
-                    style={{
-                      background: isDark
-                        ? `linear-gradient(90deg, ${skill.color}, ${skill.color}bb)`
-                        : "linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.65))",
-                      boxShadow: isDark
-                        ? `0 0 8px ${skill.color}70`
-                        : "0 0 6px rgba(255,255,255,0.55)",
-                    }}
+                  <Icon
+                    size={14}
+                    style={{ color: active ? "#ffffff" : color }}
+                    className="shrink-0"
                   />
-                </div>
-              </div>
-            ))}
+                  <span className="text-[11px] font-semibold leading-tight tracking-wide">
+                    {ROLE_LABELS[id]}
+                  </span>
+                </motion.button>
+              );
+            })}
           </div>
         </div>
-
-        {/* Floating badge — Star */}
-        <motion.div
-          animate={{ y: [0, -10, 0], rotate: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-          className="absolute top-6 right-5 w-9 h-9 rounded-2xl flex items-center justify-center"
-          style={{
-            background: isDark ? "rgba(139,92,246,0.22)" : "rgba(255,255,255,0.2)",
-            border: isDark ? "1px solid rgba(196,181,253,0.18)" : "1px solid rgba(255,255,255,0.38)",
-            backdropFilter: "blur(8px)",
-            boxShadow: "0 4px 14px rgba(0,0,0,0.18)",
-          }}
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24"
-            fill={isDark ? "none" : "rgba(255,255,255,0.85)"}
-            stroke={isDark ? "#c4b5fd" : "rgba(255,255,255,0.95)"}
-            strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-          </svg>
-        </motion.div>
-
-        {/* Floating badge — Zap */}
-        <motion.div
-          animate={{ y: [0, 10, 0], rotate: [0, -8, 0] }}
-          transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-          className="absolute bottom-6 left-5 w-8 h-8 rounded-xl flex items-center justify-center"
-          style={{
-            background: isDark ? "rgba(139,92,246,0.22)" : "rgba(255,255,255,0.2)",
-            border: isDark ? "1px solid rgba(196,181,253,0.18)" : "1px solid rgba(255,255,255,0.38)",
-            backdropFilter: "blur(8px)",
-            boxShadow: "0 4px 14px rgba(0,0,0,0.18)",
-          }}
-        >
-          <svg width="13" height="13" viewBox="0 0 24 24"
-            fill={isDark ? "none" : "rgba(255,255,255,0.85)"}
-            stroke={isDark ? "#c4b5fd" : "rgba(255,255,255,0.95)"}
-            strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-          </svg>
-        </motion.div>
       </motion.div>
     </motion.div>
   );

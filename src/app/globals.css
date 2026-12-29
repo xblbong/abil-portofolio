@@ -68,8 +68,8 @@
   --input-focus:       rgba(139,92,246,0.5);
 
   /* Mouse glow */
-  --x: 50%;
-  --y: 50%;
+  --x: 50vw;
+  --y: 50vh;
 
   /* Scrollbar */
   --scrollbar-thumb:       rgba(139, 92, 246, 0.3);
@@ -171,8 +171,6 @@ html {
 
 body {
   background: var(--bg-page-gradient);
-  /* Fix: ensure background covers full height */
-  background-attachment: fixed;
   color: var(--text-1);
   font-family: "Google Sans", var(--font-google-sans), system-ui, sans-serif;
   min-height: 100dvh;
@@ -186,21 +184,30 @@ body {
 
 /* ═══════════════════════════════════════════
    MOUSE GLOW — dark only
+   Composited with transform (no repaint of a fullscreen layer)
 ═══════════════════════════════════════════ */
-.dark body::before {
-  content: "";
+.mouse-glow {
+  display: none;
+}
+.dark .mouse-glow {
+  display: block;
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  margin-left: -300px;
+  margin-top: -300px;
   pointer-events: none;
   z-index: 0;
   background: radial-gradient(
-    600px circle at var(--x, 50%) var(--y, 50%),
+    circle,
     rgba(176, 111, 236, 0.07),
     rgba(118, 20, 210, 0.05) 35%,
     transparent 65%
   );
-  /* GPU layer — don't repaint, just composite */
-  will-change: background;
+  transform: translate3d(var(--x, 50vw), var(--y, 50vh), 0);
+  will-change: transform;
 }
 
 /* ═══════════════════════════════════════════
@@ -224,7 +231,6 @@ body {
 
 .themed-page {
   background: var(--bg-page-gradient);
-  background-attachment: fixed;
   min-height: 100dvh;
   transition: background 0.4s ease;
 }
@@ -277,9 +283,8 @@ section {
   contain: layout style;
 }
 
-/* Heavy blur elements — promote to GPU layer */
+/* Heavy blur elements — filters already get their own layer, no permanent will-change */
 .blur-layer {
-  will-change: transform;
   transform: translateZ(0);
 }
 

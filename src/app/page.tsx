@@ -6,6 +6,7 @@ import SkillsSection from "../components/sections/SkillSection/SkillSection";
 import AboutSection from "../components/sections/AboutSection/AboutSection";
 import ContactSection from "../components/sections/ContactSection/ContactSection";
 import CertificatesSection from "../components/sections/CertificatesSection/CertificatesSection";
+import { RoleProvider } from "../context/RoleContext";
 
 export default function HomePage() {
   return (
@@ -13,8 +14,10 @@ export default function HomePage() {
       <Navbar />
       <HeroSection />
       <AboutSection />
-      <SkillsSection />
-      <MyProjectsSection />
+      <RoleProvider>
+        <SkillsSection />
+        <MyProjectsSection />
+      </RoleProvider>
       <CertificatesSection />
       <ContactSection />
       <Footer />

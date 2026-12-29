@@ -1,6 +1,6 @@
 'use client';
 import * as THREE from 'three';
-import { Suspense, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas, extend, useFrame } from '@react-three/fiber';
 import { useGLTF, useTexture, Environment, Lightformer } from '@react-three/drei';
 import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphericalJoint } from '@react-three/rapier';
@@ -8,33 +8,55 @@ import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 
-// const cardGLB = useGLTF.preload("/3dAsset/idcard_abil.glb");
-// const lanyardTexture = useTexture.preload("/3dAsset/lanyard.png");;
-useGLTF.preload("/3dAsset/idcard_abil.glb");
-useTexture.preload("/3dAsset/lanyard.png");
-
 export default function Lanyard() {
-  return (
-    <div className="w-full h-[50rem] md:h-[45rem] cursor-grab active:cursor-grabbing">
-      <Canvas 
-        camera={{ position: [0, 0, 10], fov: 25 }} 
-        gl={{ alpha: true, antialias: true }}
-        dpr={[1, 1.5]} // Membatasi pixel ratio untuk hemat memori
-      >
-        <ambientLight intensity={Math.PI} />
-        
-        {/* PERBAIKAN: Bungkus dengan Suspense agar Wasm tidak dipaksa load sebelum siap */}
-        <Suspense fallback={null}>
-          <Physics gravity={[0, -40, 0]} timeStep={1 / 60}>
-            <Band />
-          </Physics>
-        </Suspense>
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  const [inView, setInView] = useState(false);
 
-        <Environment blur={0.75}>
-          <Lightformer intensity={3} color="white" position={[0, -1, 5]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
-          <Lightformer intensity={10} color="#ffffff" position={[-10, 0, 14]} rotation={[1.5, Math.PI / 2, Math.PI / 3]} scale={[100, 10, 1]} />
-        </Environment>
-      </Canvas>
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) setMounted(true);
+      },
+      { rootMargin: "200px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={containerRef} className="w-full h-[50rem] md:h-[45rem] cursor-grab active:cursor-grabbing">
+      {mounted ? (
+        <Canvas
+          frameloop={inView ? "always" : "never"}
+          camera={{ position: [0, 0, 10], fov: 25 }}
+          gl={{ alpha: true, antialias: true }}
+          dpr={[1, 1.5]} // Membatasi pixel ratio untuk hemat memori
+        >
+          <ambientLight intensity={Math.PI} />
+
+          {/* PERBAIKAN: Bungkus dengan Suspense agar Wasm tidak dipaksa load sebelum siap */}
+          <Suspense fallback={null}>
+            <Physics gravity={[0, -40, 0]} timeStep={1 / 60}>
+              <Band />
+            </Physics>
+          </Suspense>
+
+          <Environment blur={0.75}>
+            <Lightformer intensity={3} color="white" position={[0, -1, 5]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
+            <Lightformer intensity={10} color="#ffffff" position={[-10, 0, 14]} rotation={[1.5, Math.PI / 2, Math.PI / 3]} scale={[100, 10, 1]} />
+          </Environment>
+        </Canvas>
+      ) : (
+        <div className="w-full h-full flex items-center justify-center" aria-hidden>
+          <div className="w-40 h-56 rounded-3xl animate-pulse" style={{ background: "var(--input-bg)", border: "1px solid var(--border)" }} />
+        </div>
+      )}
     </div>
   );
 }

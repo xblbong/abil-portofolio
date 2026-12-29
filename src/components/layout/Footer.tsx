@@ -1,6 +1,8 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Github, Linkedin, Instagram, Mail, Sparkles } from "lucide-react";
+import { useTheme } from "next-themes";
+import { Github, Linkedin, Instagram, Mail } from "lucide-react";
 
 const socialLinks = [
   { label: "GitHub", href: "https://github.com/xblbong", Icon: Github },
@@ -19,6 +21,11 @@ const quickLinks = [
 ];
 
 export default function Footer() {
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  const isDark = mounted ? resolvedTheme === "dark" : true;
+
   return (
     <footer
       className="relative border-t themed-footer"
@@ -39,25 +46,11 @@ export default function Footer() {
           <div className="space-y-2">
             <Link
               href="/"
-              className="group relative inline-flex items-center gap-2 select-none rounded-xl px-3 py-2 border"
-              style={{
-                background: "var(--footer-brand-bg)",
-                borderColor: "var(--footer-brand-border)",
-                boxShadow: "var(--footer-brand-shadow)",
-              }}
+              className="group inline-flex items-center gap-1.5 select-none font-black text-xl tracking-tighter shrink-0"
             >
               <span
-                className="grid place-items-center w-7 h-7 rounded-lg"
                 style={{
-                  background: "var(--footer-brand-icon-bg)",
-                  border: "1px solid var(--footer-brand-icon-border)",
-                }}
-              >
-                <Sparkles size={14} style={{ color: "var(--footer-brand-icon-fg)" }} />
-              </span>
-              <span
-                style={{
-                  color: "var(--text-1)",
+                  color: isDark ? "#ffffff" : "#5b21b6",
                   letterSpacing: "-0.04em",
                 }}
               >
@@ -65,16 +58,12 @@ export default function Footer() {
               </span>
               <span
                 style={{
-                  color: "var(--purple-400)",
+                  color: isDark ? "#a78bfa" : "#7c3aed",
                   letterSpacing: "-0.04em",
                 }}
               >
                 Bila
               </span>
-              <span
-                className="absolute -bottom-[1px] left-3 right-3 h-[2px] w-0 group-hover:w-[calc(100%-1.5rem)] transition-all duration-300 rounded-full"
-                style={{ background: "var(--footer-underline-grad)" }}
-              />
             </Link>
 
             <p

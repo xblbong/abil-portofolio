@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Instagram, Sparkles, ExternalLink, Send } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -11,15 +11,6 @@ export default function HeroSection() {
     const [mounted, setMounted] = React.useState(false);
     React.useEffect(() => { setMounted(true); }, []);
     const isDark = mounted ? resolvedTheme === "dark" : true; // default dark to avoid flash
-
-    useEffect(() => {
-        const handleMouseMove = (e: MouseEvent) => {
-            document.documentElement.style.setProperty("--x", `${e.clientX}px`);
-            document.documentElement.style.setProperty("--y", `${e.clientY}px`);
-        };
-        window.addEventListener("mousemove", handleMouseMove, { passive: true });
-        return () => window.removeEventListener("mousemove", handleMouseMove);
-    }, []);
 
     return (
         <>
@@ -138,7 +129,7 @@ export default function HeroSection() {
                             </motion.a>
 
                             <motion.a
-                                href="/file/Frontend-cv-SabilahMudrikah.pdf"
+                                href="https://drive.google.com/file/d/1QMyP9mYFZ9e542FZtQt1eFLhunBlcW_i/view?usp=sharing"
                                 download="Frontend-cv-SabilahMudrikah.pdf"
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}

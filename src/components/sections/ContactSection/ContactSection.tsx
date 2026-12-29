@@ -5,12 +5,14 @@ import { useState, useEffect } from "react";
 
 import { useTheme } from "next-themes";
 import dynamic from "next/dynamic";
+import { useInViewOnce } from "@/src/hooks/useInViewOnce";
 
 const WindmillCanvas = dynamic(() => import("../../canvas/WindmolenCanvas"), { ssr: false });
 
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
+  const { ref: windmillRef, inView: showWindmill } = useInViewOnce<HTMLDivElement>();
   const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
@@ -310,7 +312,17 @@ export default function ContactSection() {
             </div>
           </div>
           {/* Spline scene */}
-          <WindmillCanvas />
+          <div ref={windmillRef}>
+            {showWindmill ? (
+              <WindmillCanvas />
+            ) : (
+              <div className="w-full h-[300px] md:h-[400px] flex items-center justify-center">
+                <span className="text-white/20 animate-pulse capitalize text-[10px] tracking-widest">
+                  Loading 3D...
+                </span>
+              </div>
+            )}
+          </div>
         </motion.div>
       </div>
     </section>

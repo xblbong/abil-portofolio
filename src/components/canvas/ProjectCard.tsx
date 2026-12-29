@@ -1,5 +1,6 @@
 "use client";
 import { Project } from "@/src/types";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ExternalLink, Github, Play } from "lucide-react";
 
@@ -46,10 +47,13 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
     >
       {/* Image */}
       <div className="relative aspect-video overflow-hidden bg-[#0a0817]">
-        <img
+        <Image
           src={project.image_url}
           alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
+          fill
+          loading="lazy"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
         />
         {/* Gradient overlay always visible */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0f0c1e] via-transparent to-transparent" />

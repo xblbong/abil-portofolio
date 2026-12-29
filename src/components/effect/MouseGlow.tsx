@@ -27,5 +27,5 @@ export default function MouseGlow() {
     };
   }, []);
 
-  return null;
+  return <div aria-hidden className="mouse-glow" />;
 }

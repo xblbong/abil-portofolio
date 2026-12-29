@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ShieldCheck, ExternalLink, Search, X, LayoutGrid } from "lucide-react";
 import Link from "next/link";
@@ -164,7 +164,9 @@ export default function CertificatesPage() {
   const [activeTab, setActiveTab] = useState<CatTab>("All");
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  const isDark = mounted ? resolvedTheme === "dark" : true;
 
   const filtered = useMemo(() =>
     activeTab === "All"

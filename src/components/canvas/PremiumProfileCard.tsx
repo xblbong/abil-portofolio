@@ -1,5 +1,6 @@
 "use client";
 import React, { useRef, useCallback } from "react";
+import Image from "next/image";
 import { Mail, ArrowUpRight } from "lucide-react";
 
 interface ProfileCardProps {
@@ -73,10 +74,13 @@ export default function PremiumProfileCard({
 
         {/* Layer 2: Image with Gradient Overlay */}
         <div className="absolute inset-0 z-[1]">
-          <img
+          <Image
             src={avatarUrl}
             alt={name}
-            className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+            fill
+            priority
+            sizes="(max-width: 640px) 320px, 400px"
+            className="object-cover transition-transform duration-700 hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/20 to-transparent" />
         </div>

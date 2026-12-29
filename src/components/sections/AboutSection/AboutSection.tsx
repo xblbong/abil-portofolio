@@ -2,10 +2,11 @@
 import { motion } from "framer-motion";
 import { MapPin, Zap, Camera, Code2, MousePointer2 } from "lucide-react";
 import dynamic from "next/dynamic";
+import { useInViewOnce } from "@/src/hooks/useInViewOnce";
 
 const Lanyard = dynamic(() => import("../../canvas/Lanyard"), {
     ssr: false,
-    loading: () => <div className="h-[40rem] w-full" />,
+    loading: () => <div className="h-[50rem] md:h-[45rem] w-full" />,
 });
 
 // Quick stats to give immediate context
@@ -17,6 +18,8 @@ const highlights = [
 ];
 
 export default function AboutSection() {
+    const { ref: lanyardRef, inView: showLanyard } = useInViewOnce<HTMLDivElement>();
+
     return (
         <section
             id="about"
@@ -51,7 +54,21 @@ export default function AboutSection() {
                                 filter: "blur(80px)",
                             }}
                         />
-                        <Lanyard />
+                        <div ref={lanyardRef} className="w-full">
+                            {showLanyard ? (
+                                <Lanyard />
+                            ) : (
+                                <div className="h-[50rem] md:h-[45rem] w-full flex items-center justify-center" aria-hidden>
+                                    <div
+                                        className="w-40 h-56 rounded-3xl animate-pulse"
+                                        style={{
+                                            background: "var(--input-bg)",
+                                            border: "1px solid var(--border)",
+                                        }}
+                                    />
+                                </div>
+                            )}
+                        </div>
                         <p
                             className="text-center text-xs italic mt-2 inline-flex items-center justify-center gap-1.5"
                             style={{ color: "var(--text-3)" }}
@@ -173,7 +190,7 @@ export default function AboutSection() {
                             </motion.button>
 
                             <motion.a
-                                href="/file/Frontend-cv-SabilahMudrikah.pdf"
+                                href="https://drive.google.com/file/d/1QMyP9mYFZ9e542FZtQt1eFLhunBlcW_i/view?usp=sharing"
                                 download
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.97 }}

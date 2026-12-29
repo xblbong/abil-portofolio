@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Briefcase, Users, Calendar, TrendingUp, Zap } from "lucide-react";
 import Link from "next/link";
@@ -113,7 +114,9 @@ function ExperienceCard({
 
 export default function ExperiencePage() {
   const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  const isDark = mounted ? resolvedTheme === "dark" : true;
 
   return (
     <div className="min-h-screen themed-page">

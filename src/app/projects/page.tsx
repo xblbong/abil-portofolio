@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Globe, Palette, Video, LayoutGrid, type LucideIcon } from "lucide-react";
 import Link from "next/link";
@@ -30,7 +30,9 @@ const tabColors: Record<Tab, string> = {
 export default function ProjectsPage() {
   const [activeTab, setActiveTab] = useState<Tab>("all");
   const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  const isDark = mounted ? resolvedTheme === "dark" : true;
 
   const filtered = useMemo(() =>
     activeTab === "all"

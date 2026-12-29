@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { ShieldCheck, Search, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
@@ -114,10 +115,13 @@ export default function CertificatesSection() {
                 {/* Image */}
                 <div className="relative h-36 overflow-hidden bg-[#0a0817]">
                   {hasImage ? (
-                    <img
+                    <Image
                       src={imageUrl}
                       alt={cert.title}
-                      className="w-full h-full object-cover transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:scale-105 opacity-60 group-hover:opacity-90"
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0 group-hover:scale-105 opacity-60 group-hover:opacity-90"
                     />
                   ) : (
                     <div
