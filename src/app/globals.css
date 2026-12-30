@@ -74,52 +74,52 @@
   /* Liquid Glass — dark palette */
   --glass-bg: radial-gradient(
       120% 90% at 12% 0%,
-      rgba(176, 111, 236, 0.2) 0%,
+      rgba(176, 111, 236, 0.18) 0%,
       transparent 58%
     ),
     linear-gradient(
       160deg,
-      rgba(18, 12, 34, 0.52) 0%,
-      rgba(24, 16, 44, 0.42) 48%,
-      rgba(255, 255, 255, 0.06) 100%
+      rgba(18, 12, 34, 0.36) 0%,
+      rgba(24, 16, 44, 0.26) 48%,
+      rgba(255, 255, 255, 0.04) 100%
     );
   --glass-border: rgba(255, 255, 255, 0.16);
   --glass-rim: rgba(255, 255, 255, 0.28);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  --glass-nav-bg: rgba(12, 8, 26, 0.52);
-  --glass-nav-scrolled: rgba(12, 8, 26, 0.72);
+  --glass-nav-bg: rgba(12, 8, 26, 0.38);
+  --glass-nav-scrolled: rgba(12, 8, 26, 0.56);
   --glass-nav-border: rgba(255, 255, 255, 0.08);
   --glass-control-bg: linear-gradient(
       155deg,
-      rgba(176, 111, 236, 0.14) 0%,
+      rgba(176, 111, 236, 0.12) 0%,
       transparent 60%
     ),
     linear-gradient(
       155deg,
-      rgba(18, 12, 34, 0.55) 0%,
-      rgba(255, 255, 255, 0.08) 100%
+      rgba(18, 12, 34, 0.38) 0%,
+      rgba(255, 255, 255, 0.06) 100%
     );
   --glass-control-border: rgba(255, 255, 255, 0.16);
   --glass-control-hover-bg: linear-gradient(
       155deg,
-      rgba(176, 111, 236, 0.22) 0%,
+      rgba(176, 111, 236, 0.2) 0%,
       transparent 65%
     ),
     linear-gradient(
       155deg,
-      rgba(18, 12, 34, 0.5) 0%,
-      rgba(255, 255, 255, 0.12) 100%
+      rgba(18, 12, 34, 0.34) 0%,
+      rgba(255, 255, 255, 0.09) 100%
     );
   --glass-control-hover-border: rgba(196, 181, 253, 0.45);
   --glass-active-bg: linear-gradient(
       155deg,
-      rgba(176, 111, 236, 0.34) 0%,
+      rgba(176, 111, 236, 0.32) 0%,
       transparent 70%
     ),
     linear-gradient(
       155deg,
-      rgba(18, 12, 34, 0.5) 0%,
-      rgba(176, 111, 236, 0.22) 100%
+      rgba(18, 12, 34, 0.36) 0%,
+      rgba(176, 111, 236, 0.2) 100%
     );
   --glass-active-border: rgba(176, 111, 236, 0.7);
   --glass-active-glow: 0 0 22px rgba(176, 111, 236, 0.3),
@@ -198,42 +198,42 @@
   /* Liquid Glass — light palette */
   --glass-bg: radial-gradient(
       120% 90% at 15% 0%,
-      rgba(176, 111, 236, 0.22) 0%,
+      rgba(176, 111, 236, 0.18) 0%,
       transparent 60%
     ),
     linear-gradient(
       160deg,
-      rgba(255, 255, 255, 0.44) 0%,
-      rgba(237, 224, 255, 0.28) 50%,
-      rgba(255, 255, 255, 0.22) 100%
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(237, 224, 255, 0.16) 50%,
+      rgba(255, 255, 255, 0.12) 100%
     );
   --glass-border: rgba(226, 232, 240, 0.95);
   --glass-rim: rgba(255, 255, 255, 0.95);
   --glass-shadow: 0 10px 36px rgba(109, 40, 217, 0.12),
     0 2px 8px rgba(139, 92, 246, 0.06);
-  --glass-nav-bg: rgba(255, 255, 255, 0.42);
-  --glass-nav-scrolled: rgba(255, 255, 255, 0.62);
+  --glass-nav-bg: rgba(255, 255, 255, 0.3);
+  --glass-nav-scrolled: rgba(255, 255, 255, 0.48);
   --glass-nav-border: rgba(226, 232, 240, 0.9);
   --glass-control-bg: radial-gradient(
       120% 120% at 10% 0%,
-      rgba(176, 111, 236, 0.16) 0%,
+      rgba(176, 111, 236, 0.14) 0%,
       transparent 55%
     ),
     linear-gradient(
       155deg,
-      rgba(255, 255, 255, 0.5) 0%,
-      rgba(237, 224, 255, 0.3) 100%
+      rgba(255, 255, 255, 0.36) 0%,
+      rgba(237, 224, 255, 0.2) 100%
     );
   --glass-control-border: rgba(226, 232, 240, 0.95);
   --glass-control-hover-bg: linear-gradient(
     155deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(226, 208, 255, 0.45) 100%
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(226, 208, 255, 0.34) 100%
   );
   --glass-control-hover-border: rgba(139, 92, 246, 0.5);
   --glass-active-bg: linear-gradient(
     155deg,
-    rgba(139, 92, 246, 0.26) 0%,
+    rgba(139, 92, 246, 0.24) 0%,
     rgba(124, 58, 237, 0.12) 100%
   );
   --glass-active-border: rgba(139, 92, 246, 0.55);
@@ -298,7 +298,7 @@ body {
   pointer-events: none;
   background-color: #05030c;
   background-image:
-    linear-gradient(180deg, rgba(5, 3, 14, 0.22), rgba(5, 3, 14, 0.46)),
+    linear-gradient(180deg, rgba(5, 3, 14, 0.48), rgba(5, 3, 14, 0.7)),
     url("/image/liquid-dark.jpeg");
   background-position: center;
   background-size: cover;
@@ -310,10 +310,10 @@ body {
   background-image:
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.02) 24%,
-      rgba(245, 238, 255, 0.04) 70%,
-      rgba(255, 255, 255, 0.28) 100%
+      rgba(30, 8, 69, 0.14) 0%,
+      rgba(76, 29, 149, 0.06) 26%,
+      rgba(30, 8, 69, 0.08) 70%,
+      rgba(30, 8, 69, 0.16) 100%
     ),
     url("/image/liquid-light.jpeg");
 }

@@ -60,7 +60,7 @@ export default function ContactSection() {
         <div className="text-center mb-10 sm:mb-16">
           {/* Eyebrow */}
           <div
-            className="typo-label lg-refract inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-bold tracking-[0.25em] uppercase mb-6"
+            className="typo-label inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-bold tracking-[0.25em] uppercase mb-6"
             style={{
               background: isDark ? "rgba(139,92,246,0.1)" : "rgba(139,92,246,0.08)",
               border: "1px solid rgba(139,92,246,0.25)",
@@ -94,7 +94,7 @@ export default function ContactSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             whileHover={{ y: -4 }}
-            className="lg-refract lg:col-span-2 rounded-3xl p-5 sm:p-7 flex flex-col justify-between min-h-[200px] sm:min-h-[220px] transition-all duration-300"
+            className="lg:col-span-2 rounded-3xl p-5 sm:p-7 flex flex-col justify-between min-h-[200px] sm:min-h-[220px] duration-300"
             style={cardStyle}
           >
             <div className="flex items-center justify-between gap-3">
@@ -113,7 +113,7 @@ export default function ContactSection() {
               {/* Copy button */}
               <button
                 onClick={copyToClipboard}
-                className={`glass-control lg-refract shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-[11px] font-bold tracking-widest ${
+                className={`glass-control shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-[11px] font-bold tracking-widest ${
                   copied ? "is-active" : ""
                 }`}
                 style={{
@@ -164,7 +164,7 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg-refract rounded-3xl p-5 sm:p-7 flex flex-col justify-center items-center text-center gap-4 transition-all duration-300"
+            className="rounded-3xl p-5 sm:p-7 flex flex-col justify-center items-center text-center gap-4 transition-all duration-300"
             style={cardStyle}
           >
             <div
@@ -213,7 +213,7 @@ export default function ContactSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.15 + idx * 0.08 }}
               whileHover={{ y: -4 }}
-              className="lg-refract rounded-3xl p-5 sm:p-7 flex flex-col justify-between min-h-[150px] sm:min-h-[160px] group transition-all duration-300 cursor-pointer"
+              className="rounded-3xl p-5 sm:p-7 flex flex-col justify-between min-h-[150px] sm:min-h-[160px] group transition-all duration-300 cursor-pointer"
               style={cardStyle}
               onMouseEnter={(e) => {
                 e.currentTarget.style.border = `1px solid ${social.accentColor}50`;
@@ -258,7 +258,7 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="lg-refract mt-5 rounded-3xl overflow-hidden relative"
+          className="mt-5 rounded-3xl overflow-hidden relative"
           style={cardStyle}
         >
           {/* Header bar */}
